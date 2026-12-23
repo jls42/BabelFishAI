@@ -472,9 +472,10 @@ globalThis.BabelFishAIProviders = (function (definitions) {
             // gpt-5.4-nano, que l'API arrête, ainsi que gpt-5.4 et les gpt-5.6, encore servis mais
             // plus chers que des modèles plus récents (réglages migrés par background.js).
             // Les GPT-6 réfléchissent à l'effort « medium » par défaut. gpt-6-luna reçoit « none »,
-            // l'équivalent de gpt-4o-mini, qu'il remplace : la doc n'accepte temperature qu'à cet
-            // effort. gpt-6.2-sol refuse « none » ; « low » est l'effort conseillé pour une
-            // réécriture simple (https://developers.openai.com/api/docs/guides/latest-model.md)
+            // l'équivalent de gpt-4o-mini, qu'il remplace : la doc demande de retirer temperature à
+            // tout autre effort. gpt-6.2-sol refuse « none » (fiche du modèle) ; « low » est ce que
+            // le guide conseille à la place aux modèles GPT-6 qui le refusent
+            // (https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md)
             chatModels: [
                 { id: 'gpt-6-luna', name: 'gpt-6-luna', default: true, reasoningEffort: 'none' },
                 {
