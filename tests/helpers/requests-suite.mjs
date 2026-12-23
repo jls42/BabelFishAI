@@ -63,7 +63,7 @@ const STORAGES_PER_ACTION = [
     'tout-desactive',
     'futur-S1',
     'gemini',
-    'gemini-flash-lite',
+    'gemini-3.8-flash',
     'gemini-dictee-retiree',
     'version-future-S1',
     'provider-inconnu-dans-providers',

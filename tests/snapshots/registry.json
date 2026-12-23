@@ -94,7 +94,7 @@
                 "inconnu": false
             },
             "getChatUrl": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-            "getDefaultModel(chat)": "gemini-3.8-flash",
+            "getDefaultModel(chat)": "gemini-3.5-flash-lite",
             "getDefaultModel(transcription)": "gemini-transcribe-1",
             "getProvider": "gemini",
             "getService(chat)": {
@@ -170,7 +170,6 @@
         },
         "openai": {
             "acceptsTemperature": {
-                "gpt-5.4": true,
                 "gpt-5.4-mini": true,
                 "gpt-6-luna": true,
                 "gpt-6.1-terra": false,
@@ -330,13 +329,6 @@
                     "id": "gpt-5.4-mini",
                     "isDefault": "<undefined>",
                     "name": "OpenAI: gpt-5.4-mini",
-                    "providerId": "openai"
-                },
-                {
-                    "fullId": "openai/gpt-5.4",
-                    "id": "gpt-5.4",
-                    "isDefault": "<undefined>",
-                    "name": "OpenAI: gpt-5.4",
                     "providerId": "openai"
                 },
                 {
@@ -539,9 +531,8 @@
                 "chatModels": [
                     {
                         "default": true,
-                        "id": "gemini-3.8-flash",
-                        "name": "Gemini 3.8 Flash",
-                        "reasoningEffort": "low"
+                        "id": "gemini-3.5-flash-lite",
+                        "name": "Gemini 3.5 Flash-Lite"
                     },
                     {
                         "id": "gemini-helium",
@@ -549,8 +540,9 @@
                         "reasoningEffort": "low"
                     },
                     {
-                        "id": "gemini-3.5-flash-lite",
-                        "name": "Gemini 3.5 Flash-Lite"
+                        "id": "gemini-3.8-flash",
+                        "name": "Gemini 3.8 Flash",
+                        "reasoningEffort": "low"
                     }
                 ],
                 "defaultUrls": {
@@ -682,10 +674,6 @@
                     {
                         "id": "gpt-5.4-mini",
                         "name": "gpt-5.4-mini"
-                    },
-                    {
-                        "id": "gpt-5.4",
-                        "name": "gpt-5.4"
                     }
                 ],
                 "defaultUrls": {

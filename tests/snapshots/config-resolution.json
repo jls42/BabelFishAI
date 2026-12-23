@@ -148,7 +148,7 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.8-flash",
+                "model": "gemini-3.5-flash-lite",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
             }
@@ -189,7 +189,7 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.8-flash",
+                "model": "gemini-3.5-flash-lite",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
             }
@@ -271,6 +271,47 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
+                "model": "gemini-3.5-flash-lite",
+                "providerId": "gemini",
+                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            }
+        },
+        "resolveApiConfig(transcription)": {
+            "valeur": {
+                "apiKey": "{cle gemini}",
+                "disableLogging": false,
+                "model": "gemini-transcribe-1",
+                "providerId": "gemini",
+                "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
+            }
+        }
+    },
+    "configuration résolue : gemini-3.8-flash": {
+        "getApiKey(chat)": {
+            "valeur": "{cle gemini}"
+        },
+        "getApiKey(transcription)": {
+            "valeur": "{cle gemini}"
+        },
+        "getApiKeyForProvider(custom)": {
+            "valeur": null
+        },
+        "getApiKeyForProvider(mistral)": {
+            "valeur": null
+        },
+        "getApiKeyForProvider(openai)": {
+            "valeur": null
+        },
+        "getOrFetchApiKey(chat)": {
+            "valeur": "{cle gemini}"
+        },
+        "getOrFetchApiKey(transcription)": {
+            "valeur": "{cle gemini}"
+        },
+        "resolveApiConfig(chat)": {
+            "valeur": {
+                "apiKey": "{cle gemini}",
+                "disableLogging": false,
                 "model": "gemini-3.8-flash",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
@@ -313,47 +354,6 @@
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
                 "model": "gemini-helium",
-                "providerId": "gemini",
-                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-            }
-        },
-        "resolveApiConfig(transcription)": {
-            "valeur": {
-                "apiKey": "{cle gemini}",
-                "disableLogging": false,
-                "model": "gemini-transcribe-1",
-                "providerId": "gemini",
-                "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
-            }
-        }
-    },
-    "configuration résolue : gemini-flash-lite": {
-        "getApiKey(chat)": {
-            "valeur": "{cle gemini}"
-        },
-        "getApiKey(transcription)": {
-            "valeur": "{cle gemini}"
-        },
-        "getApiKeyForProvider(custom)": {
-            "valeur": null
-        },
-        "getApiKeyForProvider(mistral)": {
-            "valeur": null
-        },
-        "getApiKeyForProvider(openai)": {
-            "valeur": null
-        },
-        "getOrFetchApiKey(chat)": {
-            "valeur": "{cle gemini}"
-        },
-        "getOrFetchApiKey(transcription)": {
-            "valeur": "{cle gemini}"
-        },
-        "resolveApiConfig(chat)": {
-            "valeur": {
-                "apiKey": "{cle gemini}",
-                "disableLogging": false,
-                "model": "gemini-3.5-flash-lite",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
             }

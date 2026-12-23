@@ -193,8 +193,9 @@ export const STORAGE = {
         apiKey: '',
         'extraProvider.gemini': { enabled: true, apiKey: KEYS.gemini },
     },
-    // Gemini avec son modèle de texte le plus rapide : ni effort de réflexion ni temperature
-    'gemini-flash-lite': {
+    // Gemini avec 3.8 Flash, le modèle par défaut jusqu'à la 1.2.1 : il reste choisi, avec son
+    // effort de réflexion (le modèle par défaut, Flash-Lite, n'en déclare pas)
+    'gemini-3.8-flash': {
         providers: providers(),
         transcriptionProvider: 'gemini',
         chatProvider: 'gemini',
@@ -202,7 +203,7 @@ export const STORAGE = {
         'extraProvider.gemini': {
             enabled: true,
             apiKey: KEYS.gemini,
-            selectedChatModel: 'gemini-3.5-flash-lite',
+            selectedChatModel: 'gemini-3.8-flash',
         },
     },
     // Réglages Gemini enregistrés par une version antérieure : le modèle de dictée, retiré de la

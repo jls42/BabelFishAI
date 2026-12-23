@@ -56,19 +56,19 @@
             "cle": "{cle gemini}",
             "provider": "gemini"
         },
+        "gemini-3.8-flash (chat)": {
+            "cle": "{cle gemini}",
+            "provider": "gemini"
+        },
+        "gemini-3.8-flash (transcription)": {
+            "cle": "{cle gemini}",
+            "provider": "gemini"
+        },
         "gemini-dictee-retiree (chat)": {
             "cle": "{cle gemini}",
             "provider": "gemini"
         },
         "gemini-dictee-retiree (transcription)": {
-            "cle": "{cle gemini}",
-            "provider": "gemini"
-        },
-        "gemini-flash-lite (chat)": {
-            "cle": "{cle gemini}",
-            "provider": "gemini"
-        },
-        "gemini-flash-lite (transcription)": {
             "cle": "{cle gemini}",
             "provider": "gemini"
         },

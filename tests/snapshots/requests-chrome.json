@@ -371,7 +371,7 @@
         "reponsesNonConsommees": 0,
         "requetes": [
             {
-                "body": "{\"model\":\"gemini-3.8-flash\",\"messages\":[{\"role\":\"system\",\"content\":\"Tu es un correcteur orthographique expert. Corrige uniquement les fautes d'orthographe, de grammaire et de ponctuation dans le texte fourni. Ne modifie pas le sens, le style ou la structure du texte. Retourne uniquement le texte corrigé, sans explications ni commentaires.\"},{\"role\":\"user\",\"content\":\"Un texte avec des fote.\"}],\"reasoning_effort\":\"low\"}",
+                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"Tu es un correcteur orthographique expert. Corrige uniquement les fautes d'orthographe, de grammaire et de ponctuation dans le texte fourni. Ne modifie pas le sens, le style ou la structure du texte. Retourne uniquement le texte corrigé, sans explications ni commentaires.\"},{\"role\":\"user\",\"content\":\"Un texte avec des fote.\"}]}",
                 "headers": [
                     [
                         "Authorization",
@@ -392,6 +392,31 @@
         }
     },
     "correction : gemini": {
+        "delais": [],
+        "reponsesNonConsommees": 0,
+        "requetes": [
+            {
+                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"Tu es un correcteur orthographique expert. Corrige uniquement les fautes d'orthographe, de grammaire et de ponctuation dans le texte fourni. Ne modifie pas le sens, le style ou la structure du texte. Retourne uniquement le texte corrigé, sans explications ni commentaires.\"},{\"role\":\"user\",\"content\":\"Un texte avec des fote.\"}]}",
+                "headers": [
+                    [
+                        "Authorization",
+                        "Bearer {cle gemini}"
+                    ],
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "method": "POST",
+                "redirect": "follow",
+                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            }
+        ],
+        "resultat": {
+            "valeur": "Réponse du provider."
+        }
+    },
+    "correction : gemini-3.8-flash": {
         "delais": [],
         "reponsesNonConsommees": 0,
         "requetes": [
@@ -422,31 +447,6 @@
         "requetes": [
             {
                 "body": "{\"model\":\"gemini-helium\",\"messages\":[{\"role\":\"system\",\"content\":\"Tu es un correcteur orthographique expert. Corrige uniquement les fautes d'orthographe, de grammaire et de ponctuation dans le texte fourni. Ne modifie pas le sens, le style ou la structure du texte. Retourne uniquement le texte corrigé, sans explications ni commentaires.\"},{\"role\":\"user\",\"content\":\"Un texte avec des fote.\"}],\"reasoning_effort\":\"low\"}",
-                "headers": [
-                    [
-                        "Authorization",
-                        "Bearer {cle gemini}"
-                    ],
-                    [
-                        "Content-Type",
-                        "application/json"
-                    ]
-                ],
-                "method": "POST",
-                "redirect": "follow",
-                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-            }
-        ],
-        "resultat": {
-            "valeur": "Réponse du provider."
-        }
-    },
-    "correction : gemini-flash-lite": {
-        "delais": [],
-        "reponsesNonConsommees": 0,
-        "requetes": [
-            {
-                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"Tu es un correcteur orthographique expert. Corrige uniquement les fautes d'orthographe, de grammaire et de ponctuation dans le texte fourni. Ne modifie pas le sens, le style ou la structure du texte. Retourne uniquement le texte corrigé, sans explications ni commentaires.\"},{\"role\":\"user\",\"content\":\"Un texte avec des fote.\"}]}",
                 "headers": [
                     [
                         "Authorization",
@@ -2719,7 +2719,7 @@
         "reponsesNonConsommees": 0,
         "requetes": [
             {
-                "body": "{\"model\":\"gemini-3.8-flash\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert language assistant. Your role is to improve text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning of the original text while enhancing its readability and eloquence. Do not add new information or modify the original intent. Always preserve the original language of the input text.\"},{\"role\":\"user\",\"content\":\"Improve the following text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning while enhancing readability. Preserve the original language. Return only the improved text without any introduction, notes, or explanation: Un texte à reformuler.\"}],\"reasoning_effort\":\"low\"}",
+                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert language assistant. Your role is to improve text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning of the original text while enhancing its readability and eloquence. Do not add new information or modify the original intent. Always preserve the original language of the input text.\"},{\"role\":\"user\",\"content\":\"Improve the following text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning while enhancing readability. Preserve the original language. Return only the improved text without any introduction, notes, or explanation: Un texte à reformuler.\"}]}",
                 "headers": [
                     [
                         "Authorization",
@@ -2740,6 +2740,31 @@
         }
     },
     "reformulation : gemini": {
+        "delais": [],
+        "reponsesNonConsommees": 0,
+        "requetes": [
+            {
+                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert language assistant. Your role is to improve text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning of the original text while enhancing its readability and eloquence. Do not add new information or modify the original intent. Always preserve the original language of the input text.\"},{\"role\":\"user\",\"content\":\"Improve the following text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning while enhancing readability. Preserve the original language. Return only the improved text without any introduction, notes, or explanation: Un texte à reformuler.\"}]}",
+                "headers": [
+                    [
+                        "Authorization",
+                        "Bearer {cle gemini}"
+                    ],
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "method": "POST",
+                "redirect": "follow",
+                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            }
+        ],
+        "resultat": {
+            "valeur": "Réponse du provider."
+        }
+    },
+    "reformulation : gemini-3.8-flash": {
         "delais": [],
         "reponsesNonConsommees": 0,
         "requetes": [
@@ -2770,31 +2795,6 @@
         "requetes": [
             {
                 "body": "{\"model\":\"gemini-helium\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert language assistant. Your role is to improve text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning of the original text while enhancing its readability and eloquence. Do not add new information or modify the original intent. Always preserve the original language of the input text.\"},{\"role\":\"user\",\"content\":\"Improve the following text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning while enhancing readability. Preserve the original language. Return only the improved text without any introduction, notes, or explanation: Un texte à reformuler.\"}],\"reasoning_effort\":\"low\"}",
-                "headers": [
-                    [
-                        "Authorization",
-                        "Bearer {cle gemini}"
-                    ],
-                    [
-                        "Content-Type",
-                        "application/json"
-                    ]
-                ],
-                "method": "POST",
-                "redirect": "follow",
-                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-            }
-        ],
-        "resultat": {
-            "valeur": "Réponse du provider."
-        }
-    },
-    "reformulation : gemini-flash-lite": {
-        "delais": [],
-        "reponsesNonConsommees": 0,
-        "requetes": [
-            {
-                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert language assistant. Your role is to improve text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning of the original text while enhancing its readability and eloquence. Do not add new information or modify the original intent. Always preserve the original language of the input text.\"},{\"role\":\"user\",\"content\":\"Improve the following text by rephrasing it to be more clear, professional, and fluid. Maintain the exact meaning while enhancing readability. Preserve the original language. Return only the improved text without any introduction, notes, or explanation: Un texte à reformuler.\"}]}",
                 "headers": [
                     [
                         "Authorization",
@@ -3068,7 +3068,7 @@
         "reponsesNonConsommees": 0,
         "requetes": [
             {
-                "body": "{\"model\":\"gemini-3.8-flash\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert translator with deep knowledge of multiple languages and cultures. Your role is to provide accurate, natural-sounding translations while preserving the exact meaning and tone of the original text. You excel at maintaining consistency in technical terms, handling idiomatic expressions appropriately, and ensuring the translation reads naturally in the target language.\"},{\"role\":\"user\",\"content\":\"Perform a direct translation from fr to en, without altering URLs. Strictly follow the source text without adding, modifying, or omitting elements that are not explicitly present. Begin the translation immediately without any introduction or added notes, and ensure not to include any additional information or context beyond the requested translation: Bonjour tout le monde\"}],\"reasoning_effort\":\"low\"}",
+                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert translator with deep knowledge of multiple languages and cultures. Your role is to provide accurate, natural-sounding translations while preserving the exact meaning and tone of the original text. You excel at maintaining consistency in technical terms, handling idiomatic expressions appropriately, and ensuring the translation reads naturally in the target language.\"},{\"role\":\"user\",\"content\":\"Perform a direct translation from fr to en, without altering URLs. Strictly follow the source text without adding, modifying, or omitting elements that are not explicitly present. Begin the translation immediately without any introduction or added notes, and ensure not to include any additional information or context beyond the requested translation: Bonjour tout le monde\"}]}",
                 "headers": [
                     [
                         "Authorization",
@@ -3089,6 +3089,31 @@
         }
     },
     "traduction : gemini": {
+        "delais": [],
+        "reponsesNonConsommees": 0,
+        "requetes": [
+            {
+                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert translator with deep knowledge of multiple languages and cultures. Your role is to provide accurate, natural-sounding translations while preserving the exact meaning and tone of the original text. You excel at maintaining consistency in technical terms, handling idiomatic expressions appropriately, and ensuring the translation reads naturally in the target language.\"},{\"role\":\"user\",\"content\":\"Perform a direct translation from fr to en, without altering URLs. Strictly follow the source text without adding, modifying, or omitting elements that are not explicitly present. Begin the translation immediately without any introduction or added notes, and ensure not to include any additional information or context beyond the requested translation: Bonjour tout le monde\"}]}",
+                "headers": [
+                    [
+                        "Authorization",
+                        "Bearer {cle gemini}"
+                    ],
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "method": "POST",
+                "redirect": "follow",
+                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            }
+        ],
+        "resultat": {
+            "valeur": "Réponse du provider."
+        }
+    },
+    "traduction : gemini-3.8-flash": {
         "delais": [],
         "reponsesNonConsommees": 0,
         "requetes": [
@@ -3119,31 +3144,6 @@
         "requetes": [
             {
                 "body": "{\"model\":\"gemini-helium\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert translator with deep knowledge of multiple languages and cultures. Your role is to provide accurate, natural-sounding translations while preserving the exact meaning and tone of the original text. You excel at maintaining consistency in technical terms, handling idiomatic expressions appropriately, and ensuring the translation reads naturally in the target language.\"},{\"role\":\"user\",\"content\":\"Perform a direct translation from fr to en, without altering URLs. Strictly follow the source text without adding, modifying, or omitting elements that are not explicitly present. Begin the translation immediately without any introduction or added notes, and ensure not to include any additional information or context beyond the requested translation: Bonjour tout le monde\"}],\"reasoning_effort\":\"low\"}",
-                "headers": [
-                    [
-                        "Authorization",
-                        "Bearer {cle gemini}"
-                    ],
-                    [
-                        "Content-Type",
-                        "application/json"
-                    ]
-                ],
-                "method": "POST",
-                "redirect": "follow",
-                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-            }
-        ],
-        "resultat": {
-            "valeur": "Réponse du provider."
-        }
-    },
-    "traduction : gemini-flash-lite": {
-        "delais": [],
-        "reponsesNonConsommees": 0,
-        "requetes": [
-            {
-                "body": "{\"model\":\"gemini-3.5-flash-lite\",\"messages\":[{\"role\":\"system\",\"content\":\"You are an expert translator with deep knowledge of multiple languages and cultures. Your role is to provide accurate, natural-sounding translations while preserving the exact meaning and tone of the original text. You excel at maintaining consistency in technical terms, handling idiomatic expressions appropriately, and ensuring the translation reads naturally in the target language.\"},{\"role\":\"user\",\"content\":\"Perform a direct translation from fr to en, without altering URLs. Strictly follow the source text without adding, modifying, or omitting elements that are not explicitly present. Begin the translation immediately without any introduction or added notes, and ensure not to include any additional information or context beyond the requested translation: Bonjour tout le monde\"}]}",
                 "headers": [
                     [
                         "Authorization",
@@ -3453,7 +3453,7 @@
             "valeur": "Bonjour, ceci est une dictée. "
         }
     },
-    "transcription : gemini-dictee-retiree": {
+    "transcription : gemini-3.8-flash": {
         "delais": [],
         "reponsesNonConsommees": 0,
         "requetes": [
@@ -3478,7 +3478,7 @@
             "valeur": "Bonjour, ceci est une dictée. "
         }
     },
-    "transcription : gemini-flash-lite": {
+    "transcription : gemini-dictee-retiree": {
         "delais": [],
         "reponsesNonConsommees": 0,
         "requetes": [

@@ -374,8 +374,8 @@ async function migrateToMultiProvider() {
  * - gpt-4o, gpt-4o-mini, gpt-4.1 et gpt-4.1-mini : arrêt le 2027-01-14
  * - whisper-1, gpt-4o-transcribe et gpt-4o-mini-transcribe : arrêt le 2027-02-26
  * - gpt-5.4-nano : arrêt le 2027-04-01
- * - gpt-5.6-luna, gpt-5.6-terra et gpt-5.6-sol : aucun arrêt annoncé, mais au moins deux fois plus
- *   chers que leurs successeurs (https://developers.openai.com/api/docs/pricing.md, 2026-12-23).
+ * - gpt-5.4, gpt-5.6-luna, gpt-5.6-terra et gpt-5.6-sol : aucun arrêt annoncé, mais plus chers que
+ *   des modèles plus récents (https://developers.openai.com/api/docs/pricing.md, 2026-12-23).
  *   Comme ils répondent encore, `customModels` garde celui que l'utilisateur a rajouté lui-même
  * Mistral (https://docs.mistral.ai/models) :
  * - Codestral s'arrête le 2026-12-31 sans remplaçant indiqué, le modèle par défaut prend sa place
@@ -402,6 +402,7 @@ const RETIRED_MODELS = [
         setting: 'selectedChatModel',
         customModels: 'chatModels',
         replacements: new Map([
+            ['gpt-5.4', 'gpt-6.2-sol'],
             ['gpt-5.6-luna', 'gpt-6-luna'],
             ['gpt-5.6-terra', 'gpt-6.1-terra'],
             ['gpt-5.6-sol', 'gpt-6.2-sol'],

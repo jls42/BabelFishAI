@@ -469,8 +469,8 @@ globalThis.BabelFishAIProviders = (function (definitions) {
             // 2027-02-26, sont retirés de la liste (réglages migrés par background.js)
             transcriptionModels: [{ id: 'gpt-transcribe', name: 'gpt-transcribe', default: true }],
             // Modèles retirés : gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano et
-            // gpt-5.4-nano, que l'API arrête, et les gpt-5.6, encore servis mais au moins deux fois
-            // plus chers que leurs successeurs (réglages migrés par background.js).
+            // gpt-5.4-nano, que l'API arrête, ainsi que gpt-5.4 et les gpt-5.6, encore servis mais
+            // plus chers que des modèles plus récents (réglages migrés par background.js).
             // Les GPT-6 réfléchissent à l'effort « medium » par défaut. gpt-6-luna reçoit « none »,
             // l'équivalent de gpt-4o-mini, qu'il remplace : la doc n'accepte temperature qu'à cet
             // effort. gpt-6.2-sol refuse « none » ; « low » est l'effort conseillé pour une
@@ -490,7 +490,6 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                     temperature: false,
                 },
                 { id: 'gpt-5.4-mini', name: 'gpt-5.4-mini' },
-                { id: 'gpt-5.4', name: 'gpt-5.4' },
             ],
             supportsNoLog: false, // NoLog est uniquement pour LiteLLM, pas OpenAI
         },
@@ -588,17 +587,13 @@ globalThis.BabelFishAIProviders = (function (definitions) {
             transcriptionModels: [
                 { id: 'gemini-transcribe-1', name: 'Gemini Transcribe 1', default: true },
             ],
-            // 3.8 Flash réfléchit au niveau « medium » par défaut (4 à 9 s par action texte
-            // mesurées), « low » répond en 1 à 2 s. Helium réfléchit au niveau « high » par défaut
+            // Flash-Lite, le moins cher et le plus rapide, réfléchit déjà au niveau « minimal » par
+            // défaut. Helium réfléchit au niveau « high » par défaut, 3.8 Flash au niveau « medium »
+            // (4 à 9 s par action texte mesurées) : « low » répond en 1 à 2 s avec 3.8 Flash
             chatModels: [
-                {
-                    id: 'gemini-3.8-flash',
-                    name: 'Gemini 3.8 Flash',
-                    default: true,
-                    reasoningEffort: 'low',
-                },
+                { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', default: true },
                 { id: 'gemini-helium', name: 'Gemini Helium', reasoningEffort: 'low' },
-                { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite' },
+                { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', reasoningEffort: 'low' },
             ],
             supportsNoLog: false,
         },
