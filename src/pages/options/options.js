@@ -1442,8 +1442,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             },
             (result) => {
                 // Si interfaceLanguage est null, on utilise la langue du navigateur
-                // eslint-disable-next-line no-undef -- chrome est un global fourni par l'environnement d'extension Chrome
-                resolve(result.interfaceLanguage || chrome.i18n.getUILanguage());
+                resolve(result.interfaceLanguage || i18n.browserLanguage());
             },
         );
     });
