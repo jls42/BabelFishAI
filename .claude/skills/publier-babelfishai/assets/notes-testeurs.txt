@@ -1,0 +1,9 @@
+No build step and no source code to submit: the add-on is plain, unminified JavaScript. The package is the content of the public repository at tag v{version} (https://github.com/jls42/BabelFishAI/tree/v{version}): src/, _locales/, images/, and manifest.firefox.json renamed to manifest.json. scripts/build.sh only copies these files and zips them.
+
+Third-party library: src/lib/browser-polyfill.min.js is Mozilla's webextension-polyfill 0.12.0, unmodified (sha256 {sha256}).
+- Original file (official npm release): https://registry.npmjs.org/webextension-polyfill/-/webextension-polyfill-0.12.0.tgz, file package/dist/browser-polyfill.min.js
+- Readable source: https://github.com/mozilla/webextension-polyfill/blob/0.12.0/src/browser-polyfill.js
+
+Changes since {avant}: {changements}, and the version number. {permissions}, {bibliotheque}.
+
+Testing without an API key: run python3 scripts/mock-openai-server.py from the repository (OpenAI-compatible mock server on http://localhost:8765, no dependency). In the options, enable the Custom/LiteLLM provider with transcription URL http://localhost:8765/v1/audio/transcriptions, chat URL http://localhost:8765/v1/chat/completions and any key. Dictation (toolbar icon or Ctrl+Shift+1) then inserts the mock's sentence, and the context-menu actions return a result prefixed with "[serveur local]".

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Publier BabelFishAI {{VERSION}}</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+                --f: #fff;
+                --t: #1d2330;
+                --b: #d5dae3;
+                --a: #1a56b8;
+                --ok: #1b7a3d;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --f: #171a21;
+                    --t: #e6e9ef;
+                    --b: #363c49;
+                    --a: #8ab4ff;
+                    --ok: #7fd69a;
+                }
+            }
+            body {
+                font:
+                    16px/1.5 system-ui,
+                    sans-serif;
+                background: var(--f);
+                color: var(--t);
+                max-width: 760px;
+                margin: 0 auto;
+                padding: 24px 16px;
+            }
+            h1 {
+                font-size: 1.5rem;
+                margin: 0 0 8px;
+            }
+            h2 {
+                font-size: 1.2rem;
+                margin: 40px 0 8px;
+            }
+            a {
+                color: var(--a);
+            }
+            ol {
+                padding-left: 1.3em;
+            }
+            ol > li {
+                margin: 12px 0;
+            }
+            ul {
+                list-style: none;
+                padding: 0;
+                margin: 8px 0;
+            }
+            li[id] {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 0;
+                border-top: 1px solid var(--b);
+            }
+            .n {
+                flex: 1 1 200px;
+            }
+            .e {
+                color: var(--ok);
+                min-width: 7em;
+            }
+            textarea {
+                display: none;
+                width: 100%;
+                height: 9em;
+            }
+            button {
+                font: inherit;
+                padding: 6px 18px;
+                border: 1px solid var(--a);
+                border-radius: 6px;
+                background: none;
+                color: var(--a);
+                cursor: pointer;
+            }
+            button:focus-visible {
+                outline: 3px solid var(--a);
+                outline-offset: 2px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Publier BabelFishAI {{VERSION}}</h1>
+
+        <h2>Chrome Web Store</h2>
+        <p>
+            <a href="https://chrome.google.com/webstore/devconsole" target="_blank" rel="noopener"
+                >Ouvrir le tableau de bord</a
+            >, puis :
+        </p>
+        <ol>
+            <li>
+                Dans « Package », importe le paquet. Dans la fenêtre de choix du fichier, colle son
+                chemin.
+                <ul>
+                    {{PAQUET_CHROME}}
+                </ul>
+            </li>
+            <li>
+                {{ETAPE_FICHES}}
+                <ul>
+                    {{FICHES_CHROME}}
+                </ul>
+            </li>
+            <li>Enregistre, puis envoie pour examen.</li>
+        </ol>
+
+        <h2>Firefox Add-ons</h2>
+        <p>
+            Claude s’en occupe s’il a accès à ton navigateur. Sinon,
+            <a
+                href="https://addons.mozilla.org/fr/developers/addon/babelfishai-by-jls42-org/versions/submit/"
+                target="_blank"
+                rel="noopener"
+                >envoie la version ici</a
+            >
+            avec ces textes. Les notes de version se remplissent après l’envoi, dans « Modifier la
+            version ».
+        </p>
+        <ul>
+            {{FIREFOX}}
+        </ul>
+        <script>
+            const K = 'babelfishai-{{VERSION}}';
+            let fait = new Set();
+            try {
+                fait = new Set(JSON.parse(localStorage.getItem(K) || '[]'));
+            } catch {}
+            const etat = (c, t) => {
+                const e = document.querySelector('#l-' + c + ' .e');
+                if (e) e.textContent = t;
+            };
+            fait.forEach((c) => etat(c, '✓ copié'));
+            document.querySelectorAll('button[data-l]').forEach((b) =>
+                b.addEventListener('click', async () => {
+                    const c = b.dataset.l,
+                        z = document.getElementById('t-' + c);
+                    try {
+                        await navigator.clipboard.writeText(z.value);
+                    } catch {
+                        z.style.display = 'block';
+                        z.select();
+                        etat(c, 'Fais Ctrl+C');
+                        return;
+                    }
+                    fait.add(c);
+                    try {
+                        localStorage.setItem(K, JSON.stringify([...fait]));
+                    } catch {}
+                    etat(c, '✓ copié');
+                }),
+            );
+        </script>
+    </body>
+</html>
