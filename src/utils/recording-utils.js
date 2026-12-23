@@ -115,10 +115,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
         isRecording = false;
 
         if (stream) {
-            globalThis.BabelFishAIUtils.error.safeExecute(
-                () => stream.getTracks().forEach((track) => track.stop()),
-                'Erreur lors de la libération des ressources audio',
-            );
+            releaseMicrophone(stream);
             stream = null;
         }
     }
@@ -167,10 +164,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
                 globalThis.BabelFishAIUtils.i18n.getMessage('bannerRecording'),
             );
 
-            globalThis.BabelFishAIUtils.error.safeExecute(
-                () => chrome.runtime.sendMessage({ action: ACTIONS.STARTED }),
-                "Impossible d'envoyer la notification de démarrage au background",
-            );
+            notifyBackground({ action: ACTIONS.STARTED });
 
             return true;
         } catch (error) {
@@ -236,7 +230,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
             // S'assurer que isRecording est mis à false immédiatement
             if (mediaRecorder === recorder) isRecording = false;
             // Le micro n'a pas à rester ouvert pendant la transcription
-            releaseMicrophone(recorder);
+            releaseMicrophone(recorder.stream);
 
             let audioBlob = null; // Garder une référence pour le finally
 
@@ -409,7 +403,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
             const noSpeechMsg =
                 globalThis.BabelFishAIUtils.i18n?.getMessage('bannerNoSpeech') ||
                 'Aucune voix détectée. Vérifiez votre microphone et réessayez.';
-            globalThis.BabelFishAIUtils.error.safeExecute(
+            await globalThis.BabelFishAIUtils.error.safeExecute(
                 () => globalThis.BabelFishAI.ui.showBanner(noSpeechMsg),
                 "Erreur lors de l'affichage de la bannière info no-speech",
             );
@@ -444,12 +438,22 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     }
 
     /**
-     * Libère le micro d'une dictée
-     * @param {MediaRecorder} recorder - L'enregistreur de la dictée
+     * Prévient le background sans attendre sa réponse : un échec n'arrête pas la dictée
+     * @param {{action: string, canceled: (boolean|undefined)}} message - Nouvel état de la dictée
      */
-    function releaseMicrophone(recorder) {
+    function notifyBackground(message) {
+        const { safeExecute } = globalThis.BabelFishAIUtils.error;
+        const send = () => chrome.runtime.sendMessage(message);
+        safeExecute(send, 'Background injoignable :', { propagateError: false }); // NOSONAR javascript:S9383 - safeExecute rattrape l'erreur : sa promesse ne rejette pas
+    }
+
+    /**
+     * Libère le micro d'une dictée
+     * @param {MediaStream} stream - Le flux audio de la dictée
+     */
+    function releaseMicrophone(stream) {
         try {
-            recorder.stream.getTracks().forEach((track) => {
+            stream.getTracks().forEach((track) => {
                 if (track.readyState === 'live') {
                     track.stop();
                 }
@@ -465,25 +469,14 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
      * @param {boolean} [wasCanceled=false] - Indique si l'enregistrement a été annulé
      */
     function cleanupRecordingResources(recorder, wasCanceled = false) {
-        releaseMicrophone(recorder);
+        releaseMicrophone(recorder.stream);
 
         // Une dictée plus récente garde son enregistreur, son état et l'icône rouge
         if (mediaRecorder !== recorder) return;
         isRecording = false;
         mediaRecorder = null;
 
-        // Informer le background script - Opération asynchrone qui ne doit pas bloquer
-        globalThis.BabelFishAIUtils.error.safeExecute(
-            () => {
-                // skipcq: JS-0125 - 'chrome' est un global fourni par le runtime d'extension Chrome/Firefox
-                chrome.runtime.sendMessage({
-                    action: ACTIONS.STOPPED,
-                    canceled: wasCanceled,
-                });
-            },
-            "Impossible d'envoyer le message d'arrêt au background",
-            { propagateError: false, isAsync: false },
-        );
+        notifyBackground({ action: ACTIONS.STOPPED, canceled: wasCanceled });
     }
 
     /**
@@ -643,11 +636,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     // prévenir le background, sinon le badge ⏺ de l'icône resterait affiché
     globalThis.addEventListener('pagehide', () => {
         if (!isRecording) return;
-        globalThis.BabelFishAIUtils.error.safeExecute(
-            () => chrome.runtime.sendMessage({ action: ACTIONS.STOPPED }),
-            "Impossible d'envoyer le message d'arrêt au background",
-            { propagateError: false },
-        );
+        notifyBackground({ action: ACTIONS.STOPPED });
     });
 
     exports.recording = {

@@ -44,7 +44,6 @@ globalThis.navigator.mediaDevices = {
 globalThis.BabelFishAIConstants = { MESSAGE_TYPES: { ERROR: 'error' } };
 globalThis.BabelFishAIUtils = {
     i18n: { getMessage: (key) => key },
-    error: { safeExecute: async (fn) => fn() },
     focus: { restoreFocusAndSelection: doNothing },
     api: {
         getApiKey: async () => KEYS.openai,
@@ -61,7 +60,7 @@ globalThis.BabelFishAI = {
         handleError: doNothing,
     },
 };
-await loadScripts(['src/utils/recording-utils.js']);
+await loadScripts(['src/utils/error-utils.js', 'src/utils/recording-utils.js']);
 const { recording } = globalThis.BabelFishAIUtils;
 
 /** Démarre une dictée et accorde le micro */
@@ -143,4 +142,19 @@ test('une dictée annulée n’est pas transcrite, et la suivante l’est', asyn
     assert.equal(await transcriptions[0].blob.text(), 'B1');
     transcriptions[0].answer('texte B');
     await flush();
+});
+
+test('une dictée aboutit même si le background ne répond pas', async (t) => {
+    // Une promesse rejetée que rien ne rattrape ferait échouer ce test
+    const lost = async () => {
+        throw new Error('Could not establish connection');
+    };
+    t.mock.method(chrome.runtime, 'sendMessage', lost);
+    (await start()).record('A1');
+    recording.stopRecording();
+    await flush();
+    transcriptions[0].answer('texte A');
+    await flush();
+    assert.equal(recording.isCurrentlyRecording(), false);
+    assert.equal(banners.at(-1), null);
 });
