@@ -1,5 +1,6 @@
 // Enregistrement (recording-utils.js) : chaque dictée garde son propre audio, même lancée pendant
 // que la précédente est encore en transcription, et ne laisse aucun enregistreur allumé.
+/* global chrome */
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { doNothing, flush, loadScripts, setupEnv } from './helpers/env.mjs';
@@ -19,12 +20,15 @@ class FakeMediaRecorder {
         this.stream = stream;
         recorders.push(this);
     }
+    /** Commence l'enregistrement */
     start() {
         this.state = 'recording';
     }
+    /** Livre un morceau d'audio */
     record(data) {
         this.ondataavailable({ data: new Blob([data]) });
     }
+    /** Termine l'enregistrement */
     stop() {
         this.state = 'inactive';
         this.onstop();
@@ -46,8 +50,8 @@ globalThis.BabelFishAIUtils = {
     i18n: { getMessage: (key) => key },
     focus: { restoreFocusAndSelection: doNothing },
     api: {
-        getApiKey: async () => KEYS.openai,
-        resolveApiConfig: async () => ({ apiKey: KEYS.openai }),
+        getApiKey: () => Promise.resolve(KEYS.openai),
+        resolveApiConfig: () => Promise.resolve({ apiKey: KEYS.openai }),
         transcribeAudio: (blob) =>
             new Promise((resolve) => transcriptions.push({ blob, answer: resolve })),
     },
@@ -146,10 +150,9 @@ test('une dictée annulée n’est pas transcrite, et la suivante l’est', asyn
 
 test('une dictée aboutit même si le background ne répond pas', async (t) => {
     // Une promesse rejetée que rien ne rattrape ferait échouer ce test
-    const lost = async () => {
-        throw new Error('Could not establish connection');
-    };
-    t.mock.method(chrome.runtime, 'sendMessage', lost);
+    t.mock.method(chrome.runtime, 'sendMessage', () =>
+        Promise.reject(new Error('Could not establish connection')),
+    );
     (await start()).record('A1');
     recording.stopRecording();
     await flush();

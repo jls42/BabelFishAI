@@ -1,6 +1,7 @@
 // Pilote Firefox, par geckodriver : copie de l'extension avec son manifest Firefox, vraie action de
 // la barre d'outils, vrai gestionnaire du menu contextuel. Firefox n'accepte pas de fichier à la
 // place du micro : un script ajouté à la copie rejoue la voix dans le flux que reçoit l'extension.
+/* global ChromeUtils, Services, WebExtensionPolicy -- fonctions exécutées dans Firefox */
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import fs from 'node:fs';
@@ -13,12 +14,24 @@ const ADDON_ID = 'babelfishai@jls42.org';
 // Un Firefox en snap ne lit que ses propres dossiers
 const SNAP_HOME = path.join(os.homedir(), 'snap/firefox/common');
 
+const FIREFOX_OPTIONS = {
+    args: ['-headless'],
+    ...(process.env.FIREFOX_PATH && { binary: process.env.FIREFOX_PATH }),
+    prefs: {
+        'devtools.console.stdout.content': true,
+        'media.autoplay.default': 0,
+        'media.autoplay.blocking_policy': 0,
+        'media.volume_scale': '0.0',
+    },
+};
+
 /** Client WebDriver réduit aux commandes utilisées */
 class WebDriver {
     constructor(port) {
         this.base = `http://127.0.0.1:${port}`;
     }
 
+    /** Envoie une commande à geckodriver et rend sa réponse */
     async send(method, command, body) {
         const response = await fetch(`${this.base}${command}`, {
             method,
@@ -30,10 +43,12 @@ class WebDriver {
         return value;
     }
 
+    /** Commande de la session */
     post(command, body = {}) {
         return this.send('POST', `/session/${this.id}${command}`, body);
     }
 
+    /** Lecture de la session */
     get(command) {
         return this.send('GET', `/session/${this.id}${command}`);
     }
@@ -63,6 +78,7 @@ const FAKE_MICROPHONE = (audio) => {
     };
 };
 
+/** Clique sur l'icône de l'extension, depuis l'interface de Firefox */
 const CLICK_ICON = async (addonId) => {
     const { ExtensionParent } = ChromeUtils.importESModule(
         'resource://gre/modules/ExtensionParent.sys.mjs',
@@ -77,7 +93,9 @@ const SAVE_SETTINGS = (json) => {
     const page = window.wrappedJSObject ?? window;
     return page.browser.storage.sync.set(page.JSON.parse(json));
 };
+/** Efface les réglages, dont la clé */
 const CLEAR_SETTINGS = () => (window.wrappedJSObject ?? window).browser.storage.sync.clear();
+/** Choisit une entrée du menu contextuel de la page de test */
 const CLICK_MENU = async (json) => {
     const page = window.wrappedJSObject ?? window;
     const background = await page.browser.runtime.getBackgroundPage();
@@ -145,6 +163,7 @@ async function startSession(work) {
         stream.on('data', (chunk) => output.push(...String(chunk).split('\n')));
     }
     const driver = new WebDriver(port);
+    /** @returns {Promise<boolean>} true quand geckodriver répond */
     const ready = () =>
         driver.send('GET', '/status').then(
             () => true,
@@ -158,17 +177,6 @@ async function startSession(work) {
     return { driver, output, stop: () => killGroup(gecko.pid) };
 }
 
-const FIREFOX_OPTIONS = {
-    args: ['-headless'],
-    ...(process.env.FIREFOX_PATH && { binary: process.env.FIREFOX_PATH }),
-    prefs: {
-        'devtools.console.stdout.content': true,
-        'media.autoplay.default': 0,
-        'media.autoplay.blocking_policy': 0,
-        'media.volume_scale': '0.0',
-    },
-};
-
 /**
  * Lance Firefox avec l'extension, la page de test et la voix
  * @param {{root: string, url: string, wav: Buffer}} options
@@ -178,12 +186,14 @@ export async function openFirefox({ root, url, wav }) {
     const home = fs.existsSync(SNAP_HOME) ? SNAP_HOME : os.tmpdir();
     const work = fs.mkdtempSync(path.join(home, 'babelfishai-e2e-'));
     const { driver, output, stop } = await startSession(work);
+    /** Arrête Firefox et supprime son profil */
     const remove = () => {
         stop();
         fs.rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     };
     process.once('exit', remove);
     const tabs = {};
+    /** Fait une action dans un onglet */
     const inTab = async (name, action) => {
         await driver.post('/window', { handle: tabs[name] });
         return action();

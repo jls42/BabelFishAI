@@ -83,6 +83,7 @@ class Session {
     /** Contrôle une réponse et signale ses défauts */
     record(step, answer, expected) {
         const mock = this.provider === 'custom' && MOCK_ANSWERS[expected.kind];
+        /** @returns {string[]} Défaut d'une réponse qui n'est pas celle du serveur factice */
         const mockDefects = () => (mock.test(answer) ? [] : ['réponse inattendue']);
         const defects = mock ? mockDefects() : findDefects(answer, expected);
         this.report({ step, answer, defects });
@@ -99,7 +100,7 @@ class Session {
     }
 
     /** Attend une condition, ou une erreur dans la console, qui rend l'attente inutile */
-    async until(condition) {
+    until(condition) {
         const { errors } = this.driver;
         const start = errors.length;
         return waitFor(async () => (await condition()) || errors.length > start, ANSWER_TIMEOUT);
@@ -112,6 +113,7 @@ class Session {
         return this.driver.page('result');
     }
 
+    /** Les quatre dictées : seule, reformulée, traduite, les deux */
     async dictations() {
         const { source, ...words } = VOICES[this.voice];
         for (const [step, options, language] of DICTATIONS) {
@@ -134,7 +136,9 @@ class Session {
         await sleep(200);
         await this.speak();
         const word = this.provider === 'custom' ? 'Bonjour' : fr[0];
+        /** @returns {number} Nombre de dictées présentes dans le texte */
         const count = (text) => text.split(word).length - 1;
+        /** @returns {Promise<boolean>} true quand les deux dictées sont affichées */
         const both = async () => count(await this.driver.page('result')) >= 2;
         await this.until(both);
         const answer = await this.driver.page('result');
@@ -148,6 +152,7 @@ class Session {
         this.record('dictée suivante', await this.answer(), expected);
     }
 
+    /** Les trois menus, sur des textes sélectionnés */
     async menus() {
         for (const { item, ...expected } of MENUS) {
             await this.driver.page('reset');
@@ -166,7 +171,7 @@ async function play({ open, provider, chatModel, voice, report }) {
     const { wav, duration } = loadVoice(voice);
     const page = await servePage();
     const hosts = HOSTS[provider] ? [HOSTS[provider]] : [];
-    let driver;
+    let driver = null;
     try {
         driver = await open({ root: ROOT, url: page.url, wav, hosts });
         await driver.set(settingsFor(provider, chatModel));
@@ -192,7 +197,7 @@ function print(label, { step, answer, defects }) {
     const safe = keys.reduce((text, key) => text.replaceAll(key, '***'), answer);
     const reason = defects.length > 0 ? `  [${defects.join(', ')}]` : '';
     const mark = defects.length > 0 ? '✖' : '✔';
-    console.log(`${mark} ${label} | ${step} → ${JSON.stringify(safe.slice(0, 300))}${reason}`);
+    console.log(`${mark} ${label} | ${step} → ${JSON.stringify(safe.slice(0, 300))}${reason}`); // skipcq: JS-0002 - script Node, résultat attendu sur la sortie
 }
 
 /**
@@ -221,6 +226,7 @@ async function startMock() {
     const script = path.join(REPO_ROOT, 'scripts/mock-openai-server.py');
     const server = spawn('python3', [script, String(MOCK_PORT)], { stdio: 'ignore' });
     process.once('exit', () => server.kill());
+    /** @returns {Promise<boolean>} true quand le serveur répond */
     const answers = () =>
         fetch(MOCK_URL, { method: 'OPTIONS' }).then(
             () => true,
@@ -229,6 +235,7 @@ async function startMock() {
     if (!(await waitFor(answers, 5000))) throw new Error('le serveur factice ne répond pas');
 }
 
+/** Joue toutes les sessions en parallèle et sort en erreur au moindre défaut */
 async function main() {
     for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => process.exit(1));
     const { firefox, targets } = readArguments();
@@ -237,6 +244,7 @@ async function main() {
     const results = [];
     const sessions = targets.flatMap((target) => {
         const label = [target.provider, target.chatModel].filter(Boolean).join(':');
+        /** Garde et affiche un résultat */
         const report = (result) => {
             results.push(result);
             print(label, result);
@@ -245,7 +253,7 @@ async function main() {
     });
     await Promise.all(sessions);
     const failed = results.filter(({ defects }) => defects.length > 0).length;
-    console.log(`\n${results.length - failed} réussis, ${failed} en échec`);
+    console.log(`\n${results.length - failed} réussis, ${failed} en échec`); // skipcq: JS-0002 - script Node, résultat attendu sur la sortie
     process.exit(failed > 0 ? 1 : 0);
 }
 

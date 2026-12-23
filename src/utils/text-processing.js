@@ -109,6 +109,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
      * @returns {Array<{role: string, content: string}>}
      */
     function buildMessages({ role, request, output, text, example }) {
+        /** @returns {{role: string, content: string}} La demande, suivie d'un texte entre balises */
         const ask = (content) => ({
             role: 'user',
             content: `${request} Reply with the ${output} only: no introduction, no title, no comment, no quotation marks around it, no Markdown.\n\n<text>\n${content}\n</text>`,

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const WAV_HEADER = 44; // En-tête des fichiers de voices/ : PCM 16 bits, mono, sans autre bloc
 const WAV_RATE = 16000;
 
+/** @returns {Promise<void>} Tenue après `ms` millisecondes */
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
@@ -34,6 +35,7 @@ export async function waitFor(read, timeout) {
 export function loadVoice(name) {
     const file = fs.readFileSync(fileURLToPath(new URL(`voices/${name}.wav`, import.meta.url)));
     const speech = file.subarray(WAV_HEADER);
+    /** @returns {Buffer} Silence de la durée demandée */
     const silence = (seconds) => Buffer.alloc(seconds * WAV_RATE * 2);
     const data = Buffer.concat([silence(0.5), speech, silence(12)]);
     const header = Buffer.from(file.subarray(0, WAV_HEADER));

@@ -443,6 +443,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
      */
     function notifyBackground(message) {
         const { safeExecute } = globalThis.BabelFishAIUtils.error;
+        /** @returns {Promise<*>} Réponse du background */
         const send = () => chrome.runtime.sendMessage(message);
         safeExecute(send, 'Background injoignable :', { propagateError: false }); // NOSONAR javascript:S9383 - safeExecute rattrape l'erreur : sa promesse ne rejette pas
     }

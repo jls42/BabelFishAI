@@ -1,5 +1,6 @@
 // Pilote Chrome : l'extension telle qu'elle est dans l'arbre testé, le vrai clic sur son icône et
 // une voix enregistrée à la place du micro.
+/* global chrome, handleContextMenuClick -- fonctions exécutées dans le service worker */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
@@ -48,6 +49,7 @@ export async function openChrome({ root, url, wav, hosts }) {
         browser.process()?.kill('SIGKILL');
         removeProfile();
     });
+    /** Ferme Chrome et supprime son profil */
     const close = async () => {
         await browser.close();
         await sleep(300);

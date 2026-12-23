@@ -3,7 +3,7 @@
 
 const INTRODUCTION =
     /^(voici|voilà|bien sûr|certainement|traduction|texte|here|sure|certainly|translation|text\b|subject:|objet)/i;
-const WRAPPING = /^["«“'`]|["»”`]$|<\/?text>|\*\*|\n\s*[-*•\d]/;
+const WRAPPING = /^["«“'`]|["»”`]$|<\/?text>|\*\*|\n\s*[-*•\d]/u;
 const OTHER_LANGUAGE = {
     fr: /\b(the|is|are|about|please|with)\b/i,
     en: /\b(le|la|les|une?|est|pour|sur|avec)\b/i,
