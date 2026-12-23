@@ -76,6 +76,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     // Consignes de la reformulation et de la correction, lues par buildMessages
     const REPHRASE_PROMPT = {
         role: 'You rephrase texts to make them clearer, more professional and more fluid. Keep the meaning, the intent and the original language of the text. Do not add any information.',
+        // eslint-disable-next-line xss/no-mixed-html -- balises d'une consigne envoyée à l'API, jamais insérées dans la page
         request: 'Rephrase the text between <text> and </text>, in the same language.',
         output: 'rephrased text',
         // Sans cet échange, Mistral Small exécutait encore 16 textes pièges sur 39
@@ -86,6 +87,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     };
     const CORRECT_PROMPT = {
         role: 'You are an expert proofreader. Correct only the spelling, grammar and punctuation mistakes of the text. Do not change its meaning, its style, its structure or its language. If there is no mistake, reply with the text as it is.',
+        // eslint-disable-next-line xss/no-mixed-html -- balises d'une consigne envoyée à l'API, jamais insérées dans la page
         request: 'Correct the text between <text> and </text>, in the same language.',
         output: 'corrected text',
     };
