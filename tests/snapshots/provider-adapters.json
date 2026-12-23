@@ -108,6 +108,12 @@
             "message": null
         }
     },
+    "erreurs au format mistral": {
+        "audio-illisible": "Audio input could not be decoded.",
+        "cle-refusee": "Invalid API Key",
+        "corps null": null,
+        "detail-en-liste": null
+    },
     "formats déclarés par le registre": {
         "custom.chat": [
             "openai-chat",
@@ -127,11 +133,11 @@
         ],
         "mistral.chat": [
             "openai-chat",
-            "openai"
+            "mistral"
         ],
         "mistral.transcription": [
             "openai-multipart",
-            "openai"
+            "mistral"
         ],
         "openai.chat": [
             "openai-chat",

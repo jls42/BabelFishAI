@@ -501,10 +501,11 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                 transcription: 'https://api.mistral.ai/v1/audio/transcriptions',
                 chat: 'https://api.mistral.ai/v1/chat/completions',
             },
-            // Dictée en multipart, texte par chat/completions (API compatible OpenAI)
+            // Dictée en multipart, texte par chat/completions (API compatible OpenAI), mais
+            // message d'erreur à la racine de la réponse
             services: {
-                transcription: { format: 'openai-multipart' },
-                chat: { format: 'openai-chat' },
+                transcription: { format: 'openai-multipart', errors: 'mistral' },
+                chat: { format: 'openai-chat', errors: 'mistral' },
             },
             ui: {
                 order: 10,

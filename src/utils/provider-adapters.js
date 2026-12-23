@@ -203,6 +203,16 @@ globalThis.BabelFishAIProviderAdapters = (function () {
     }
 
     /**
+     * Message d'une réponse en erreur de l'API Mistral : { message } à la racine, ou { detail }
+     * pour une clé refusée (mesuré le 2026-12-23)
+     * @param {Object} data - Corps JSON de la réponse en erreur
+     * @returns {string|undefined} Message de l'API, undefined s'il n'y en a pas
+     */
+    function mistralErrorMessage(data) {
+        return [data?.message, data?.detail].find((text) => typeof text === 'string')?.trim();
+    }
+
+    /**
      * Objet `error` d'une réponse en erreur de l'API Gemini : { error: { code, message, status,
      * details } } pour l'API native, le même objet dans un tableau pour l'Interactions API et la
      * couche compatible OpenAI (mesuré le 2026-09-29 avec une clé invalide)
@@ -242,6 +252,7 @@ globalThis.BabelFishAIProviderAdapters = (function () {
     // provider qui ne répond pas 401 dans ce cas
     const ERROR_FORMATS = Object.freeze({
         openai: Object.freeze({ message: openaiErrorMessage }),
+        mistral: Object.freeze({ message: mistralErrorMessage }),
         gemini: Object.freeze({ message: geminiErrorMessage, rejectsKey: geminiRejectsKey }),
     });
 

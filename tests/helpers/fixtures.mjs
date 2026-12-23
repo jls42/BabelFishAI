@@ -289,6 +289,21 @@ const GEMINI_KEY_ERROR = {
     ],
 };
 
+// Réponses en erreur de l'API Mistral, relevées le 2026-12-23
+export const MISTRAL_ERRORS = {
+    'audio-illisible': {
+        object: 'error',
+        message: 'Audio input could not be decoded. ',
+        type: 'invalid_request_file',
+        param: null,
+        code: '3310',
+        raw_status_code: 400,
+    },
+    'cle-refusee': { detail: 'Invalid API Key' },
+    // Exemple de forme : détail en liste, sans texte à afficher
+    'detail-en-liste': { detail: [{ msg: 'champ manquant' }] },
+};
+
 export const GEMINI_ERRORS = {
     'cle-native': { error: GEMINI_KEY_ERROR },
     'cle-interactions': [{ error: GEMINI_KEY_ERROR }],

@@ -1919,6 +1919,9 @@
             "erreur": "Error: Erreur lors de la transcription: Erreur serveur. Le service est peut-être temporairement indisponible."
         }
     },
+    "erreur Mistral : message de l’API écrit dans la console": [
+        "API Error (HTTP 400): Audio input could not be decoded. [object Object]"
+    ],
     "erreur réseau failed-to-fetch : correction": {
         "delais": [],
         "reponsesNonConsommees": 1,

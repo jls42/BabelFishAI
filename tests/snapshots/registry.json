@@ -144,7 +144,7 @@
                     "header": "Authorization",
                     "scheme": "Bearer"
                 },
-                "errors": "openai",
+                "errors": "mistral",
                 "format": "openai-chat"
             },
             "getService(transcription)": {
@@ -152,7 +152,7 @@
                     "header": "Authorization",
                     "scheme": "Bearer"
                 },
-                "errors": "openai",
+                "errors": "mistral",
                 "format": "openai-multipart"
             },
             "getTranscriptionUrl": "https://api.mistral.ai/v1/audio/transcriptions",
@@ -623,7 +623,7 @@
                             "header": "Authorization",
                             "scheme": "Bearer"
                         },
-                        "errors": "openai",
+                        "errors": "mistral",
                         "format": "openai-chat"
                     },
                     "transcription": {
@@ -631,7 +631,7 @@
                             "header": "Authorization",
                             "scheme": "Bearer"
                         },
-                        "errors": "openai",
+                        "errors": "mistral",
                         "format": "openai-multipart"
                     }
                 },
