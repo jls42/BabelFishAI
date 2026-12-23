@@ -376,11 +376,11 @@
         "description": "Instructions for changing the keyboard shortcut"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "Default audio model"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "Default translation model"
     },
     "dialogTitle": {

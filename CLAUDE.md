@@ -495,7 +495,7 @@ Example: `globalThis.BabelFishAIUtils.recording.startRecording()` to call a reco
 ## APIs Used
 
 - **Whisper API**: `https://api.openai.com/v1/audio/transcriptions` (transcription)
-- **GPT API**: `https://api.openai.com/v1/chat/completions` (translation/rephrasing, model: gpt-4o-mini)
+- **GPT API**: `https://api.openai.com/v1/chat/completions` (translation/rephrasing, model: gpt-6-luna)
 - **Mistral API**: `https://api.mistral.ai/v1/chat/completions` (alternative provider)
 - **Gemini** : dictée par l'Interactions API (`https://generativelanguage.googleapis.com/v1beta/interactions`, entête `x-goog-api-key`, audio en base64, `store: false`), texte par la couche compatible OpenAI (`https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`, Bearer). Faits datés et sources : `docs/providers/gemini.md`.
 - All configurable via Expert mode for LiteLLM Proxy compatibility

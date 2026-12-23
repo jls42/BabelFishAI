@@ -48,7 +48,7 @@ globalThis.BabelFishAIConstants = {
         DEFAULT_MISTRAL_CHAT_URL: 'https://api.mistral.ai/v1/chat/completions',
         // Modèles par défaut
         DEFAULT_TRANSCRIPTION_MODEL: 'gpt-transcribe',
-        GPT_MODEL: 'gpt-4o-mini',
+        GPT_MODEL: 'gpt-6-luna',
         VOXTRAL_MODEL: 'voxtral-mini-latest',
         MISTRAL_CHAT_MODEL: 'mistral-small-latest',
     },

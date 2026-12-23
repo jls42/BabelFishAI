@@ -376,11 +376,11 @@
         "description": "कीबोर्ड शॉर्टकट बदलने के निर्देश"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "डिफ़ॉल्ट ऑडियो मॉडल"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "डिफ़ॉल्ट अनुवाद मॉडल"
     },
     "dialogTitle": {

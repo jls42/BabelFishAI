@@ -127,7 +127,6 @@
         },
         "mistral": {
             "acceptsTemperature": {
-                "codestral-latest": true,
                 "inconnu": true,
                 "ministral-14b-latest": true,
                 "ministral-3b-latest": true,
@@ -171,19 +170,18 @@
         },
         "openai": {
             "acceptsTemperature": {
-                "gpt-4.1": true,
-                "gpt-4.1-mini": true,
-                "gpt-4o-mini": true,
                 "gpt-5.4": true,
                 "gpt-5.4-mini": true,
-                "gpt-5.4-nano": true,
                 "gpt-5.6-luna": true,
                 "gpt-5.6-sol": true,
                 "gpt-5.6-terra": true,
+                "gpt-6-luna": true,
+                "gpt-6.1-terra": false,
+                "gpt-6.2-sol": false,
                 "inconnu": true
             },
             "getChatUrl": "https://api.openai.com/v1/chat/completions",
-            "getDefaultModel(chat)": "gpt-4o-mini",
+            "getDefaultModel(chat)": "gpt-6-luna",
             "getDefaultModel(transcription)": "gpt-transcribe",
             "getProvider": "openai",
             "getService(chat)": {
@@ -280,27 +278,6 @@
                     "providerId": "openai"
                 },
                 {
-                    "fullId": "openai/whisper-1",
-                    "id": "whisper-1",
-                    "isDefault": "<undefined>",
-                    "name": "OpenAI: whisper-1",
-                    "providerId": "openai"
-                },
-                {
-                    "fullId": "openai/gpt-4o-mini-transcribe",
-                    "id": "gpt-4o-mini-transcribe",
-                    "isDefault": "<undefined>",
-                    "name": "OpenAI: gpt-4o-mini-transcribe",
-                    "providerId": "openai"
-                },
-                {
-                    "fullId": "openai/gpt-4o-transcribe",
-                    "id": "gpt-4o-transcribe",
-                    "isDefault": "<undefined>",
-                    "name": "OpenAI: gpt-4o-transcribe",
-                    "providerId": "openai"
-                },
-                {
                     "fullId": "mistral/voxtral-mini-latest",
                     "id": "voxtral-mini-latest",
                     "isDefault": true,
@@ -331,31 +308,24 @@
             ],
             [
                 {
-                    "fullId": "openai/gpt-4o-mini",
-                    "id": "gpt-4o-mini",
+                    "fullId": "openai/gpt-6-luna",
+                    "id": "gpt-6-luna",
                     "isDefault": true,
-                    "name": "OpenAI: gpt-4o-mini",
+                    "name": "OpenAI: gpt-6-luna",
                     "providerId": "openai"
                 },
                 {
-                    "fullId": "openai/gpt-4.1-mini",
-                    "id": "gpt-4.1-mini",
+                    "fullId": "openai/gpt-6.1-terra",
+                    "id": "gpt-6.1-terra",
                     "isDefault": "<undefined>",
-                    "name": "OpenAI: gpt-4.1-mini",
+                    "name": "OpenAI: gpt-6.1-terra",
                     "providerId": "openai"
                 },
                 {
-                    "fullId": "openai/gpt-4.1",
-                    "id": "gpt-4.1",
+                    "fullId": "openai/gpt-6.2-sol",
+                    "id": "gpt-6.2-sol",
                     "isDefault": "<undefined>",
-                    "name": "OpenAI: gpt-4.1",
-                    "providerId": "openai"
-                },
-                {
-                    "fullId": "openai/gpt-5.4-nano",
-                    "id": "gpt-5.4-nano",
-                    "isDefault": "<undefined>",
-                    "name": "OpenAI: gpt-5.4-nano",
+                    "name": "OpenAI: gpt-6.2-sol",
                     "providerId": "openai"
                 },
                 {
@@ -412,13 +382,6 @@
                     "id": "mistral-large-latest",
                     "isDefault": "<undefined>",
                     "name": "Mistral AI: Mistral Large",
-                    "providerId": "mistral"
-                },
-                {
-                    "fullId": "mistral/codestral-latest",
-                    "id": "codestral-latest",
-                    "isDefault": "<undefined>",
-                    "name": "Mistral AI: Codestral",
                     "providerId": "mistral"
                 },
                 {
@@ -673,10 +636,6 @@
                         "name": "Mistral Large"
                     },
                     {
-                        "id": "codestral-latest",
-                        "name": "Codestral"
-                    },
-                    {
                         "id": "ministral-3b-latest",
                         "name": "Ministral 3B"
                     },
@@ -733,20 +692,21 @@
                 "chatModels": [
                     {
                         "default": true,
-                        "id": "gpt-4o-mini",
-                        "name": "gpt-4o-mini"
+                        "id": "gpt-6-luna",
+                        "name": "gpt-6-luna",
+                        "reasoningEffort": "none"
                     },
                     {
-                        "id": "gpt-4.1-mini",
-                        "name": "gpt-4.1-mini"
+                        "id": "gpt-6.1-terra",
+                        "name": "gpt-6.1-terra",
+                        "reasoningEffort": "low",
+                        "temperature": false
                     },
                     {
-                        "id": "gpt-4.1",
-                        "name": "gpt-4.1"
-                    },
-                    {
-                        "id": "gpt-5.4-nano",
-                        "name": "gpt-5.4-nano"
+                        "id": "gpt-6.2-sol",
+                        "name": "gpt-6.2-sol",
+                        "reasoningEffort": "low",
+                        "temperature": false
                     },
                     {
                         "id": "gpt-5.4-mini",
@@ -799,18 +759,6 @@
                         "default": true,
                         "id": "gpt-transcribe",
                         "name": "gpt-transcribe"
-                    },
-                    {
-                        "id": "whisper-1",
-                        "name": "whisper-1"
-                    },
-                    {
-                        "id": "gpt-4o-mini-transcribe",
-                        "name": "gpt-4o-mini-transcribe"
-                    },
-                    {
-                        "id": "gpt-4o-transcribe",
-                        "name": "gpt-4o-transcribe"
                     }
                 ],
                 "ui": {

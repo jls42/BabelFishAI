@@ -376,11 +376,11 @@
         "description": "Anleitung zum Ändern der Tastenkombination"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "Standard-Audiomodell"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "Standard-Übersetzungsmodell"
     },
     "dialogTitle": {

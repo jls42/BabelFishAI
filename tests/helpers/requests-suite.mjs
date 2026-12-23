@@ -354,7 +354,7 @@ function defineRegistryFlagTests({ play, matchSnapshot }) {
             const provider = getProvider(id);
             if (id !== 'openai') return provider;
             const chatModels = provider.chatModels.map((model) =>
-                model.id === 'gpt-4o-mini' ? { ...model, reasoningEffort: 'low' } : model,
+                model.id === 'gpt-6-luna' ? { ...model, reasoningEffort: 'low' } : model,
             );
             return { ...provider, chatModels };
         };

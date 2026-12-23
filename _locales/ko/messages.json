@@ -376,11 +376,11 @@
         "description": "키보드 단축키 변경 지침"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "기본 오디오 모델"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "기본 번역 모델"
     },
     "dialogTitle": {

@@ -376,11 +376,11 @@
         "description": "Instrucciones para cambiar el atajo de teclado"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "Modelo de audio predeterminado"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "Modelo de traducción predeterminado"
     },
     "dialogTitle": {

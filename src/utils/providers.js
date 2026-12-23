@@ -465,20 +465,29 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                 logo: 'images/openai-logo.png',
                 keyUrl: 'https://platform.openai.com/account/api-keys',
             },
-            // whisper-1, gpt-4o-mini-transcribe et gpt-4o-transcribe sont retirés de l'API
-            // OpenAI le 2027-02-26, avec gpt-transcribe pour remplaçant recommandé
-            transcriptionModels: [
-                { id: 'gpt-transcribe', name: 'gpt-transcribe', default: true },
-                { id: 'whisper-1', name: 'whisper-1' },
-                { id: 'gpt-4o-mini-transcribe', name: 'gpt-4o-mini-transcribe' },
-                { id: 'gpt-4o-transcribe', name: 'gpt-4o-transcribe' },
-            ],
-            // Modèles retirés : gpt-4.1-nano et gpt-4o (réglages migrés par background.js)
+            // whisper-1, gpt-4o-mini-transcribe et gpt-4o-transcribe, que l'API OpenAI arrête le
+            // 2027-02-26, sont retirés de la liste (réglages migrés par background.js)
+            transcriptionModels: [{ id: 'gpt-transcribe', name: 'gpt-transcribe', default: true }],
+            // Modèles retirés : gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano et
+            // gpt-5.4-nano (réglages migrés par background.js).
+            // Les GPT-6 réfléchissent à l'effort « medium » par défaut. gpt-6-luna reçoit « none »,
+            // l'équivalent de gpt-4o-mini, qu'il remplace : la doc n'accepte temperature qu'à cet
+            // effort. gpt-6.2-sol refuse « none » ; « low » est l'effort conseillé pour une
+            // réécriture simple (https://developers.openai.com/api/docs/guides/latest-model.md)
             chatModels: [
-                { id: 'gpt-4o-mini', name: 'gpt-4o-mini', default: true },
-                { id: 'gpt-4.1-mini', name: 'gpt-4.1-mini' },
-                { id: 'gpt-4.1', name: 'gpt-4.1' },
-                { id: 'gpt-5.4-nano', name: 'gpt-5.4-nano' },
+                { id: 'gpt-6-luna', name: 'gpt-6-luna', default: true, reasoningEffort: 'none' },
+                {
+                    id: 'gpt-6.1-terra',
+                    name: 'gpt-6.1-terra',
+                    reasoningEffort: 'low',
+                    temperature: false,
+                },
+                {
+                    id: 'gpt-6.2-sol',
+                    name: 'gpt-6.2-sol',
+                    reasoningEffort: 'low',
+                    temperature: false,
+                },
                 { id: 'gpt-5.4-mini', name: 'gpt-5.4-mini' },
                 { id: 'gpt-5.4', name: 'gpt-5.4' },
                 { id: 'gpt-5.6-luna', name: 'gpt-5.6-luna' },
@@ -509,11 +518,12 @@ globalThis.BabelFishAIProviders = (function (definitions) {
             transcriptionModels: [
                 { id: 'voxtral-mini-latest', name: 'Voxtral Mini', default: true },
             ],
+            // Codestral, arrêté le 2026-12-31 sans remplaçant indiqué par Mistral, est retiré
+            // (réglages migrés par background.js)
             chatModels: [
                 { id: 'mistral-small-latest', name: 'Mistral Small', default: true },
                 { id: 'mistral-medium-latest', name: 'Mistral Medium' },
                 { id: 'mistral-large-latest', name: 'Mistral Large' },
-                { id: 'codestral-latest', name: 'Codestral' },
                 { id: 'ministral-3b-latest', name: 'Ministral 3B' },
                 { id: 'ministral-8b-latest', name: 'Ministral 8B' },
                 { id: 'ministral-14b-latest', name: 'Ministral 14B' },
