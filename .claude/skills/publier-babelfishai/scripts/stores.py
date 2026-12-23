@@ -66,8 +66,7 @@ def arreter(message):
 
 def git(*args):
     """Sortie brute d'une commande git lancée dans le dépôt."""
-    commande = ["git", "-C", str(DEPOT), *args]
-    resultat = subprocess.run(commande, capture_output=True, check=False)  # nosec B603 B607
+    resultat = subprocess.run(["git", "-C", str(DEPOT), *args], capture_output=True, check=False)  # nosec B603 B607
     if resultat.returncode:
         arreter(f"git {' '.join(args)} : {resultat.stderr.decode().strip()}")
     return resultat.stdout
@@ -199,14 +198,22 @@ def lire_version(source):
     return versions.pop()
 
 
+def contenu_prevu(source, navigateur):
+    """Ce que build.sh doit mettre dans l'archive : le code, et un seul manifest."""
+    exclus = set(MANIFESTS.values())
+    if navigateur == "chrome":
+        exclus |= ABSENTS_DE_CHROME
+    prevu = {nom: contenu for nom, contenu in source.items() if nom not in exclus}
+    prevu["manifest.json"] = source[MANIFESTS[navigateur]]
+    return prevu
+
+
 def controler_archive(chemin, source, navigateur):
     """L'archive contient exactement le code publié. Rend son nombre de fichiers."""
     if not chemin.exists():
         arreter(f"archive absente : {chemin} (lancer ./scripts/build.sh all, avec un dist/ vide)")
     paquet = fichiers_zip(chemin.read_bytes())
-    absents = ABSENTS_DE_CHROME if navigateur == "chrome" else set()
-    prevu = {n: c for n, c in source.items() if n not in MANIFESTS.values() and n not in absents}
-    prevu["manifest.json"] = source[MANIFESTS[navigateur]]
+    prevu = contenu_prevu(source, navigateur)
     ecarts = sorted(n for n in prevu.keys() | paquet.keys() if prevu.get(n) != paquet.get(n))
     if ecarts:
         arreter(f"{chemin.name} ne correspond pas au code : {', '.join(ecarts[:8])}")
@@ -223,28 +230,37 @@ def droits(source):
     return {droit for cle in cles for droit in manifest.get(cle, [])}
 
 
+def fichiers_changes(ref, depuis):
+    """Fichiers de l'extension modifiés, ceux de _locales regroupés."""
+    changes = git_texte("diff", "--name-only", depuis, ref, "--", "src", "images", "_locales").split()
+    liste = [f for f in changes if not f.startswith("_locales/")]
+    if len(liste) < len(changes):
+        liste.append(f"messages in {len(changes) - len(liste)} _locales files")
+    return ", ".join(liste) or "none"
+
+
+def permissions_changees(source, avant):
+    """Ce qui a changé dans les permissions, vide si rien."""
+    ajoutes, retires = droits(source) - droits(avant), droits(avant) - droits(source)
+    if ajoutes or retires:
+        return f"PERMISSIONS CHANGED: added {sorted(ajoutes)}, removed {sorted(retires)}"
+    return ""
+
+
 def notes_testeurs(version, ref, depuis):
     """Texte pour Mozilla, et vrai si ni les permissions ni la bibliothèque n'ont changé."""
     source, avant = code(ref), code(depuis)
-    changes = git_texte("diff", "--name-only", depuis, ref, "--", "src", "images", "_locales").split()
-    locales = [f for f in changes if f.startswith("_locales/")]
-    liste = [f for f in changes if f not in locales]
-    if locales:
-        liste.append(f"messages in {len(locales)} _locales files")
-    ajoutes, retires = droits(source) - droits(avant), droits(avant) - droits(source)
-    permissions = "Same permissions"
-    if ajoutes or retires:
-        permissions = f"PERMISSIONS CHANGED: added {sorted(ajoutes)}, removed {sorted(retires)}"
+    permissions = permissions_changees(source, avant)
     meme_biblio = avant.get(POLYFILL) == source[POLYFILL]
     texte = (MODELES / "notes-testeurs.txt").read_text(encoding="utf8").format(
         version=version,
         sha256=hashlib.sha256(source[POLYFILL]).hexdigest(),
         avant=depuis.lstrip("v"),
-        changements=", ".join(liste) or "none",
-        permissions=permissions,
+        changements=fichiers_changes(ref, depuis),
+        permissions=permissions or "Same permissions",
         bibliotheque="same library" if meme_biblio else "LIBRARY CHANGED, update the links above",
     )
-    return texte, meme_biblio and not ajoutes and not retires
+    return texte, meme_biblio and not permissions
 
 
 # ---------- Page de copie ----------
@@ -370,6 +386,14 @@ def ecarts_firefox(public, notre):
     return ecarts
 
 
+def paquet_firefox_conforme(dossier, version, url):
+    """Vrai si le paquet que Mozilla distribue contient notre code."""
+    notre = fichiers_zip((dossier / f"babelfishai-{version}-firefox.zip").read_bytes())
+    ecarts = ecarts_firefox(fichiers_zip(telecharger(url)), notre)
+    print(f"  paquet public : {'DIFFÉRENT, ' + ', '.join(ecarts[:5]) if ecarts else 'identique au nôtre'}")
+    return not ecarts
+
+
 def verifier_firefox(dossier, version, anglais):
     """Vrai si la version, le paquet et la description publics sont ceux prévus."""
     fiche = json.loads(telecharger(API_FIREFOX))
@@ -377,16 +401,14 @@ def verifier_firefox(dossier, version, anglais):
     if publiee["version"] != version:
         print(f"Firefox : {publiee['version']} en ligne, la {version} n'est pas la version publique")
         return False
-    notre = fichiers_zip((dossier / f"babelfishai-{version}-firefox.zip").read_bytes())
-    ecarts = ecarts_firefox(fichiers_zip(telecharger(publiee["file"]["url"])), notre)
     print(f"Firefox : {version} en ligne")
-    print(f"  paquet public : {'DIFFÉRENT, ' + ', '.join(ecarts[:5]) if ecarts else 'identique au nôtre'}")
+    conforme = paquet_firefox_conforme(dossier, version, publiee["file"]["url"])
     print(f"  notes de version : {', '.join(publiee['release_notes'] or {}) or 'AUCUNE'}")
     if anglais is None:
-        return not ecarts
+        return conforme
     a_jour = norme(sans_balises(next(iter((fiche["description"] or {}).values()), ""))) == anglais
     print(f"  description : {'à jour' if a_jour else 'DIFFÉRENTE du texte prévu'}")
-    return a_jour and not ecarts
+    return a_jour and conforme
 
 
 def fiche_chrome(langue):
