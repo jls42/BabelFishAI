@@ -67,6 +67,19 @@ export const STORAGE = {
         apiKey: '',
         disableLogging: true,
     },
+    // Mistral Large 4 réfléchit toujours : l'effort le plus bas part avec chaque action texte
+    'mistral-large': {
+        providers: providers({
+            mistral: {
+                enabled: true,
+                apiKey: KEYS.mistral,
+                selectedChatModel: 'mistral-large-latest',
+            },
+        }),
+        transcriptionProvider: 'mistral',
+        chatProvider: 'mistral',
+        apiKey: '',
+    },
     // OpenAI coupé mais sa clé reste dans son panneau ; sélection restée sur openai
     'mistral-seul-openai-residuelle': {
         providers: providers({
@@ -180,8 +193,9 @@ export const STORAGE = {
         apiKey: '',
         'extraProvider.gemini': { enabled: true, apiKey: KEYS.gemini },
     },
-    // Gemini avec son modèle de texte le plus rapide : ni effort de réflexion ni temperature
-    'gemini-flash-lite': {
+    // Gemini avec 3.8 Flash, le modèle par défaut jusqu'à la 1.2.1 : il reste choisi, avec son
+    // effort de réflexion (le modèle par défaut, Flash-Lite, n'en déclare pas)
+    'gemini-3.8-flash': {
         providers: providers(),
         transcriptionProvider: 'gemini',
         chatProvider: 'gemini',
@@ -189,7 +203,21 @@ export const STORAGE = {
         'extraProvider.gemini': {
             enabled: true,
             apiKey: KEYS.gemini,
-            selectedChatModel: 'gemini-3.5-flash-lite',
+            selectedChatModel: 'gemini-3.8-flash',
+        },
+    },
+    // Réglages Gemini enregistrés par une version antérieure : le modèle de dictée, retiré de la
+    // liste, laisse la place au modèle par défaut ; Helium reçoit son effort de réflexion
+    'gemini-dictee-retiree': {
+        providers: providers(),
+        transcriptionProvider: 'gemini',
+        chatProvider: 'gemini',
+        apiKey: '',
+        'extraProvider.gemini': {
+            enabled: true,
+            apiKey: KEYS.gemini,
+            selectedTranscriptionModel: 'gemini-3.5-transcribe',
+            selectedChatModel: 'gemini-helium',
         },
     },
     // Sélection écrite par une version plus récente, pour un provider inconnu de cette version
@@ -259,6 +287,21 @@ const GEMINI_KEY_ERROR = {
             message: 'API key not valid. Please pass a valid API key.',
         },
     ],
+};
+
+// Réponses en erreur de l'API Mistral, relevées le 2026-12-23
+export const MISTRAL_ERRORS = {
+    'audio-illisible': {
+        object: 'error',
+        message: 'Audio input could not be decoded. ',
+        type: 'invalid_request_file',
+        param: null,
+        code: '3310',
+        raw_status_code: 400,
+    },
+    'cle-refusee': { detail: 'Invalid API Key' },
+    // Exemple de forme : détail en liste, sans texte à afficher
+    'detail-en-liste': { detail: [{ msg: 'champ manquant' }] },
 };
 
 export const GEMINI_ERRORS = {

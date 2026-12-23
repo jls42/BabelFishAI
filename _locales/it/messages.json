@@ -376,11 +376,11 @@
         "description": "Istruzioni per cambiare la scorciatoia da tastiera"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "Modello audio predefinito"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "Modello di traduzione predefinito"
     },
     "dialogTitle": {

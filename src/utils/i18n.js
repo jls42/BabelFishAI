@@ -28,6 +28,14 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     }
 
     /**
+     * Langue du navigateur, sans sa région : les traductions existent pour `en`, pas pour `en-US`
+     * @returns {string}
+     */
+    function browserLanguage() {
+        return chrome.i18n.getUILanguage().split('-')[0];
+    }
+
+    /**
      * Obtient une chaîne traduite à partir de sa clé
      * @param {string} key - La clé de traduction
      * @param {Object} [substitutions] - Les substitutions à effectuer
@@ -362,7 +370,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     async function init() {
         // Charger la langue préférée depuis le stockage, utiliser getUILanguage comme fallback
         const result = await chrome.storage.sync.get(['interfaceLanguage']);
-        const userLanguage = result.interfaceLanguage || chrome.i18n.getUILanguage();
+        const userLanguage = result.interfaceLanguage || browserLanguage();
 
         // Charger les traductions
         await loadTranslations(userLanguage);
@@ -403,6 +411,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     // Exporter les fonctions dans l'espace BabelFishAIUtils
     exports.i18n = {
         getMessage,
+        browserLanguage,
         changeLanguage,
         translatePage,
         translateElement,

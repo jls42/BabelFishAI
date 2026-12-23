@@ -15,7 +15,7 @@
 |   <img src="images/gemini-logo.png" alt="Gemini" height="30">    | **Gemini (Google)** : [aistudio.google.com/apikey](https://aistudio.google.com/apikey)            |
 |                                🚅                                | **Custom/LiteLLM** : Pour utiliser vos propres endpoints API                                      |
 
-Babel Fish AI est une extension de navigateur innovante conçue pour offrir une transcription vocale puissante avec support multi-provider. Transformez votre voix en texte avec une précision remarquable grâce aux API de transcription de Mistral AI (Voxtral), OpenAI (gpt-transcribe, Whisper) ou Gemini (Gemini 3.5 Transcribe), et bénéficiez en option d'une traduction automatique en temps réel. Vous pouvez utiliser Babel Fish AI exclusivement pour la transcription ou activer la traduction à la volée selon vos besoins.
+Babel Fish AI est une extension de navigateur innovante conçue pour offrir une transcription vocale puissante avec support multi-provider. Transformez votre voix en texte avec une précision remarquable grâce aux API de transcription de Mistral AI (Voxtral), OpenAI (gpt-transcribe) ou Gemini (Gemini Transcribe 1), et bénéficiez en option d'une traduction automatique en temps réel. Vous pouvez utiliser Babel Fish AI exclusivement pour la transcription ou activer la traduction à la volée selon vos besoins.
 
 [![CodeFactor](https://www.codefactor.io/repository/github/jls42/babelfishai/badge)](https://www.codefactor.io/repository/github/jls42/babelfishai) [![Codacy Badge](https://app.codacy.com/project/badge/Grade/59bfe4cd13444ee1b4cffa58300dd043)](https://app.codacy.com/gh/jls42/BabelFishAI/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
@@ -26,7 +26,7 @@ Babel Fish AI est une extension de navigateur innovante conçue pour offrir une 
 - **Transcription Vocale Avancée**
 
     - Capture audio de haute qualité via le microphone de votre appareil.
-    - Transcription précise via les API Voxtral (Mistral AI), gpt-transcribe et Whisper (OpenAI) ou Gemini 3.5 Transcribe (Google).
+    - Transcription précise via les API Voxtral (Mistral AI), gpt-transcribe (OpenAI) ou Gemini Transcribe 1 (Google).
     - Support multi-provider : choisissez librement entre Mistral AI, OpenAI, Gemini ou un endpoint personnalisé.
     - Prise en charge multilingue pour la reconnaissance vocale et l'affichage du texte, permettant de transcrire des entrées vocales dans différentes langues et d'afficher les résultats (transcription et traduction, si activée) dans la langue de votre choix.
     - Insertion automatique du texte dans le champ actif ou affichage dans une boîte de dialogue dédiée.
@@ -58,10 +58,10 @@ Babel Fish AI est une extension de navigateur innovante conçue pour offrir une 
 - **Options Avancées**
     - Support multi-provider : Mistral AI, OpenAI, Gemini et Custom/LiteLLM pour une flexibilité maximale.
     - Possibilité de personnaliser les modèles de transcription et de traduction par provider.
-    - Modèles OpenAI disponibles : GPT-4o mini (par défaut), GPT-4.1 (mini/standard), **GPT-5.4 (nano/mini/standard)** et **GPT-5.6 (luna/terra/sol)**. Transcription : **gpt-transcribe** (par défaut), whisper-1, gpt-4o-mini-transcribe et gpt-4o-transcribe. OpenAI retire ces trois derniers de son API le 26/02/2027 ; un modèle déjà choisi dans les options reste utilisé d'ici là.
-    - Modèles Mistral disponibles : Mistral Small (par défaut), Mistral Medium, Mistral Large, Codestral et **Ministral 3 (3B/8B/14B)**. Transcription : Voxtral Mini. Les réponses des modèles Mistral qui raisonnent (blocs de réflexion) sont prises en charge.
-    - Modèles Gemini disponibles : **Gemini 3.8 Flash** (par défaut, avec une réflexion réduite pour répondre en une à deux secondes) et **Gemini 3.5 Flash-Lite** (le plus rapide). Transcription : **Gemini 3.5 Transcribe**, par l'API Interactions de Google, sans enregistrer les dictées dans l'historique de cette API (`store: false`, voir [docs/providers/gemini.md](docs/providers/gemini.md)).
-    - Les réglages qui utilisaient gpt-4.1-nano (arrêt de l'API OpenAI le 23/10/2026) ou gpt-4o passent automatiquement sur gpt-5.6-luna et gpt-4.1 lors de la mise à jour.
+    - Modèles OpenAI disponibles : **GPT-6 Luna** (par défaut, sans réflexion pour répondre vite), **GPT-6.1 Terra** et **GPT-6.2 Sol** (réflexion réduite), et GPT-5.4 mini. Transcription : **gpt-transcribe**.
+    - Modèles Mistral disponibles : Mistral Small (par défaut), Mistral Large (réflexion réduite) et **Ministral 3 (3B/8B/14B)**. Transcription : Voxtral Mini. Les réponses des modèles Mistral qui raisonnent (blocs de réflexion) sont prises en charge.
+    - Modèles Gemini disponibles : **Gemini 3.5 Flash-Lite** (par défaut, le plus rapide et le moins cher), **Gemini Helium** et **Gemini 3.8 Flash** (réflexion réduite). Transcription : **Gemini Transcribe 1**, par l'API Interactions de Google, sans enregistrer les dictées dans l'historique de cette API (`store: false`, voir [docs/providers/gemini.md](docs/providers/gemini.md)).
+    - Les réglages qui utilisaient un modèle retiré de la liste changent automatiquement lors de la mise à jour. Modèles arrêtés par leur fournisseur : gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini (arrêt le 14/01/2027), gpt-5.4-nano (01/04/2027) et gpt-4.1-nano (23/10/2026) passent sur gpt-6-luna, whisper-1, gpt-4o-transcribe et gpt-4o-mini-transcribe (26/02/2027) sur gpt-transcribe, Codestral (31/12/2026) sur Mistral Small et Mistral Medium (30/04/2027) sur Mistral Large. Modèles remplacés par un modèle plus récent et moins cher : GPT-5.6 Luna, Terra et Sol passent sur gpt-6-luna, gpt-6.1-terra et gpt-6.2-sol, GPT-5.4 sur gpt-6.2-sol, et Gemini 3.5 Transcribe sur Gemini Transcribe 1 ; ajoutés à la main dans vos modèles personnalisés, ils restent utilisables. Les modèles du provider Custom/LiteLLM ne changent pas.
     - Sélection indépendante du provider pour la transcription et la traduction/reformulation.
     - Compatibilité avec LiteLLM Proxy via le provider Custom pour vous connecter à des modèles alternatifs.
     - Gestion complète de l'internationalisation grâce aux fichiers de langue (\_locales), offrant une interface et une prise en charge vocale en plusieurs langues.
@@ -219,7 +219,7 @@ L'extension utilise une architecture modulaire avec plusieurs fichiers utilitair
 
 1.  **Démarrage de l'Enregistrement :** L'utilisateur démarre l'enregistrement en cliquant sur l'icône de l'extension ou en utilisant le raccourci clavier (Ctrl+Shift+1 ou ⌘+Shift+1 sur Mac). Le `background script` envoie un message au `content script` pour démarrer l'enregistrement.
 2.  **Capture Audio :** Le `content script` utilise l'API `navigator.mediaDevices.getUserMedia` pour accéder au microphone et enregistrer l'audio via l'API MediaRecorder.
-3.  **Transcription :** Le `content script` utilise la fonction `transcribeAudio` (`src/utils/api-utils.js`) pour envoyer l'audio à l'API de transcription du provider configuré (Voxtral pour Mistral AI, gpt-transcribe ou Whisper pour OpenAI, Gemini 3.5 Transcribe pour Gemini). L'API renvoie le texte transcrit.
+3.  **Transcription :** Le `content script` utilise la fonction `transcribeAudio` (`src/utils/api-utils.js`) pour envoyer l'audio à l'API de transcription du provider configuré (Voxtral pour Mistral AI, gpt-transcribe pour OpenAI, Gemini Transcribe 1 pour Gemini). L'API renvoie le texte transcrit.
 4.  **Traduction ou Reformulation (Optionnelle) :**
 
 - Si l'option de traduction est activée, le `content script` utilise la fonction `translateText` (`src/utils/text-processing.js`) pour envoyer le texte transcrit à l'API de chat du provider configuré.

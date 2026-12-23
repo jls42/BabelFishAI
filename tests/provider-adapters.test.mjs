@@ -2,7 +2,7 @@
 // politique de redirection, corps des requêtes et lecture des réponses.
 import { test } from 'node:test';
 import { FakeFileReader, describeRequest, loadScripts, setupEnv } from './helpers/env.mjs';
-import { GEMINI_ERRORS, GEMINI_INTERACTIONS } from './helpers/fixtures.mjs';
+import { GEMINI_ERRORS, GEMINI_INTERACTIONS, MISTRAL_ERRORS } from './helpers/fixtures.mjs';
 import { createSnapshots } from './helpers/snapshot.mjs';
 
 setupEnv({ browser: 'chrome' });
@@ -111,11 +111,11 @@ test('dictée au format gemini-interactions : corps et lecture', async () => {
         corps: await interactions.buildBody({
             audioBlob: new Blob([audio], { type: 'audio/webm;codecs=opus' }),
             filename: 'audio.webm',
-            model: 'gemini-3.5-transcribe',
+            model: 'gemini-transcribe-1',
         }),
         corpsSansType: await interactions.buildBody({
             audioBlob: new Blob([audio]),
-            model: 'gemini-3.5-transcribe',
+            model: 'gemini-transcribe-1',
         }),
         lectures: Object.fromEntries(
             Object.entries(GEMINI_INTERACTIONS).map(([name, data]) => [name, read(data)]),
@@ -164,6 +164,15 @@ test('erreurs au format gemini : message et clé refusée', () => {
     // Le format OpenAI ne reconnaît aucune clé refusée : ses providers répondent alors 401
     result['openai : clé refusée ?'] = adapters.rejectsKey('openai', GEMINI_ERRORS['cle-native']);
     matchSnapshot('erreurs au format gemini', result);
+});
+
+test('erreurs au format mistral : message lu à la racine du corps', () => {
+    const mistral = adapters.getErrorReader('mistral');
+    const result = Object.fromEntries(
+        Object.entries(MISTRAL_ERRORS).map(([name, body]) => [name, mistral(body) ?? null]),
+    );
+    result['corps null'] = mistral(null) ?? null;
+    matchSnapshot('erreurs au format mistral', result);
 });
 
 test('formats déclarés par le registre, tous connus des adaptateurs', () => {

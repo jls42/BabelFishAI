@@ -1,4 +1,4 @@
-// Langue cible d'une traduction : le prompt reçoit un code de la liste des langues de l'extension
+// Langue cible d'une traduction : le prompt reçoit le nom d'une langue de la liste de l'extension
 // (languages-shared.js), qu'il vienne des options (bandeau, page d'options) ou du menu contextuel.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -42,19 +42,31 @@ async function promptTargetLanguage(settings, specifiedTargetLanguage) {
     await utils.textProcessing.handleTextTranslation('Bonjour', options, specifiedTargetLanguage);
     const { messages } = JSON.parse(env.http.requests[0].body);
     const prompt = messages.map((message) => message.content).join('\n');
-    const match = prompt.match(/Translate the following text to ([^,]*), without altering URLs/);
+    const match = prompt.match(/ into (.*)\. Reply with the \1 translation only/);
     return match ? match[1] : null;
 }
 
-test('la langue cible du prompt est un code de la liste des langues', async () => {
+test('la langue cible du prompt est une langue de la liste', async () => {
     assert.equal(
         await promptTargetLanguage({ enableTranslation: true, targetLanguage: 'fr' }),
-        'fr',
+        'French',
     );
     assert.equal(
         await promptTargetLanguage({ enableTranslation: true, targetLanguage: 'du texte libre' }),
-        'en',
+        'English',
     );
-    assert.equal(await promptTargetLanguage({ enableTranslation: false }, 'de'), 'de');
-    assert.equal(await promptTargetLanguage({ enableTranslation: false }, 'du texte libre'), 'en');
+    assert.equal(await promptTargetLanguage({ enableTranslation: false }, 'de'), 'German');
+    assert.equal(
+        await promptTargetLanguage({ enableTranslation: false }, 'du texte libre'),
+        'English',
+    );
+});
+
+test('chaque langue de la liste a un nom à donner au modèle', async () => {
+    const languages = globalThis.BabelFishAI.AVAILABLE_LANGUAGES.map(({ value }) => value);
+    assert.ok(languages.length > 0);
+    for (const code of languages) {
+        const name = await promptTargetLanguage({ enableTranslation: false }, code);
+        assert.match(name, /^[A-Z][A-Za-z ()]+$/, code);
+    }
 });

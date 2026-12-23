@@ -376,11 +376,11 @@
         "description": "キーボードショートカットの変更手順"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "デフォルトのオーディオモデル"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "デフォルトの翻訳モデル"
     },
     "dialogTitle": {

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { FakeFileReader, ROOT, loadScripts, setupEnv, silentUi } from './env.mjs';
-import { GEMINI_ERRORS, GEMINI_INTERACTIONS, KEYS, STORAGE } from './fixtures.mjs';
+import { GEMINI_ERRORS, GEMINI_INTERACTIONS, KEYS, MISTRAL_ERRORS, STORAGE } from './fixtures.mjs';
 import { createSnapshots } from './snapshot.mjs';
 
 export const CONTENT_SCRIPTS = [
@@ -54,6 +54,7 @@ const OK = {
 const STORAGES_PER_ACTION = [
     'openai',
     'mistral',
+    'mistral-large',
     'custom',
     'custom-sans-journal',
     'mixte',
@@ -62,7 +63,8 @@ const STORAGES_PER_ACTION = [
     'tout-desactive',
     'futur-S1',
     'gemini',
-    'gemini-flash-lite',
+    'gemini-3.8-flash',
+    'gemini-dictee-retiree',
     'version-future-S1',
     'provider-inconnu-dans-providers',
 ];
@@ -271,7 +273,7 @@ function defineProviderTests({ actions, play, matchSnapshot }) {
 }
 
 /** Erreurs HTTP, et nouvel essai sans temperature de la correction */
-function defineHttpErrorTests({ play, matchSnapshot }) {
+function defineHttpErrorTests({ env, play, matchSnapshot }) {
     for (const [code, response] of Object.entries(HTTP_ERRORS)) {
         for (const action of ['transcription', 'reformulation', 'traduction']) {
             const key = `erreur HTTP ${code} : ${action}`;
@@ -290,6 +292,16 @@ function defineHttpErrorTests({ play, matchSnapshot }) {
             matchSnapshot(key, await play('correction', STORAGE.openai, responses)),
         );
     }
+    test('erreur Mistral : message de l’API écrit dans la console', async () => {
+        const start = env.consoleLog.length;
+        const response = { status: 400, json: MISTRAL_ERRORS['audio-illisible'] };
+        await play('transcription', STORAGE.mistral, [response]);
+        const lines = env.consoleLog.slice(start).map(([, line]) => line);
+        matchSnapshot(
+            'erreur Mistral : message de l’API écrit dans la console',
+            lines.filter((line) => line.startsWith('API Error')),
+        );
+    });
 }
 
 /**
@@ -354,7 +366,7 @@ function defineRegistryFlagTests({ play, matchSnapshot }) {
             const provider = getProvider(id);
             if (id !== 'openai') return provider;
             const chatModels = provider.chatModels.map((model) =>
-                model.id === 'gpt-4o-mini' ? { ...model, reasoningEffort: 'low' } : model,
+                model.id === 'gpt-6-luna' ? { ...model, reasoningEffort: 'low' } : model,
             );
             return { ...provider, chatModels };
         };

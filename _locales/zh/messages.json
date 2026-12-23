@@ -376,11 +376,11 @@
         "description": "更改键盘快捷键的说明"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "默认音频模型"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "默认翻译模型"
     },
     "dialogTitle": {

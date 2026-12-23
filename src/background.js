@@ -367,33 +367,107 @@ async function migrateToMultiProvider() {
 }
 
 /**
- * Modèles de chat OpenAI retirés de la liste (src/utils/providers.js) et leur remplaçant.
- * - gpt-4.1-nano : arrêt de l'API OpenAI le 2026-10-23, remplaçant officiel gpt-5.6-luna
- * - gpt-4o : retiré car plus cher que gpt-4.1 (2,50/10 $ contre 2/8 $ par million de tokens)
+ * Modèles retirés de la liste (src/utils/providers.js) et leur remplaçant, par réglage sauvegardé.
+ * OpenAI : remplaçants officiels (https://developers.openai.com/api/docs/deprecations.md)
+ * - gpt-4.1-nano : arrêt de l'API le 2026-10-23 (remplaçant officiel gpt-5.6-luna, retiré à son
+ *   tour : gpt-6-luna, son successeur)
+ * - gpt-4o, gpt-4o-mini, gpt-4.1 et gpt-4.1-mini : arrêt le 2027-01-14
+ * - whisper-1, gpt-4o-transcribe et gpt-4o-mini-transcribe : arrêt le 2027-02-26
+ * - gpt-5.4-nano : arrêt le 2027-04-01
+ * - gpt-5.4, gpt-5.6-luna, gpt-5.6-terra et gpt-5.6-sol : aucun arrêt annoncé, mais plus chers que
+ *   des modèles plus récents (https://developers.openai.com/api/docs/pricing.md, 2026-12-23).
+ *   Comme ils répondent encore, `customModels` garde celui que l'utilisateur a rajouté lui-même
+ * Mistral (https://docs.mistral.ai/models) :
+ * - Codestral s'arrête le 2026-12-31 sans remplaçant indiqué, le modèle par défaut prend sa place
+ * - Mistral Medium s'arrête le 2027-04-30, remplacé par Mistral Large 4
+ * Rien pour Custom : un proxy LiteLLM peut associer ces noms de modèles à d'autres backends.
+ * Rien pour Gemini : son seul modèle retiré, celui de la dictée, laisse la place au modèle par
+ * défaut (resolveModel, api-utils.js).
  */
-const RETIRED_OPENAI_CHAT_MODELS = new Map([
-    ['gpt-4.1-nano', 'gpt-5.6-luna'],
-    ['gpt-4o', 'gpt-4.1'],
-]);
+const RETIRED_MODELS = [
+    {
+        providerId: 'openai',
+        setting: 'selectedChatModel',
+        replacements: new Map([
+            ['gpt-4.1-nano', 'gpt-6-luna'],
+            ['gpt-4o', 'gpt-6-luna'],
+            ['gpt-4o-mini', 'gpt-6-luna'],
+            ['gpt-4.1', 'gpt-6-luna'],
+            ['gpt-4.1-mini', 'gpt-6-luna'],
+            ['gpt-5.4-nano', 'gpt-6-luna'],
+        ]),
+    },
+    {
+        providerId: 'openai',
+        setting: 'selectedChatModel',
+        customModels: 'chatModels',
+        replacements: new Map([
+            ['gpt-5.4', 'gpt-6.2-sol'],
+            ['gpt-5.6-luna', 'gpt-6-luna'],
+            ['gpt-5.6-terra', 'gpt-6.1-terra'],
+            ['gpt-5.6-sol', 'gpt-6.2-sol'],
+        ]),
+    },
+    {
+        providerId: 'openai',
+        setting: 'selectedTranscriptionModel',
+        replacements: new Map([
+            ['whisper-1', 'gpt-transcribe'],
+            ['gpt-4o-transcribe', 'gpt-transcribe'],
+            ['gpt-4o-mini-transcribe', 'gpt-transcribe'],
+        ]),
+    },
+    {
+        providerId: 'mistral',
+        setting: 'selectedChatModel',
+        replacements: new Map([
+            ['codestral-latest', 'mistral-small-latest'],
+            ['mistral-medium-latest', 'mistral-large-latest'],
+        ]),
+    },
+];
 
 /**
- * Remplace le modèle de chat OpenAI sauvegardé s'il a été retiré de la liste.
- * Ne touche pas aux providers Mistral et Custom : un proxy LiteLLM peut
- * associer ces noms de modèles à d'autres backends.
+ * Remplaçant du modèle enregistré, ou undefined s'il n'a pas été retiré ou s'il est à garder
+ * @param {Object|undefined} config - Configuration du provider
+ * @param {Object} retired - Entrée de RETIRED_MODELS
+ * @returns {string|undefined}
+ */
+function replacementFor(config, { setting, customModels, replacements }) {
+    // eslint-disable-next-line security/detect-object-injection -- setting vient de RETIRED_MODELS
+    const selectedModel = config?.[setting];
+    // eslint-disable-next-line security/detect-object-injection -- customModels vient de RETIRED_MODELS
+    const addedModels = customModels ? config?.[customModels] : [];
+    if (Array.isArray(addedModels) && addedModels.includes(selectedModel)) return undefined;
+    return replacements.get(selectedModel);
+}
+
+/**
+ * Remplace les modèles sauvegardés qui ont été retirés de la liste de leur provider.
  * @returns {Promise<void>}
  */
-async function migrateRetiredOpenAIModels() {
+async function migrateRetiredModels() {
     try {
         const { providers } = await chrome.storage.sync.get('providers');
-        const selectedModel = providers?.openai?.selectedChatModel;
-        const replacement = RETIRED_OPENAI_CHAT_MODELS.get(selectedModel);
-        if (!replacement) return;
+        let migrated = false;
+        for (const retired of RETIRED_MODELS) {
+            const { providerId, setting } = retired;
+            // eslint-disable-next-line security/detect-object-injection -- providerId vient de RETIRED_MODELS
+            const config = providers?.[providerId];
+            const replacement = replacementFor(config, retired);
+            if (replacement) {
+                // eslint-disable-next-line security/detect-object-injection -- setting vient de RETIRED_MODELS
+                debug(`Modèle retiré migré (${providerId}) : ${config[setting]} -> ${replacement}`);
+                // eslint-disable-next-line security/detect-object-injection -- setting vient de RETIRED_MODELS
+                config[setting] = replacement;
+                migrated = true;
+            }
+        }
+        if (!migrated) return;
 
-        providers.openai.selectedChatModel = replacement;
         await chrome.storage.sync.set({ providers });
-        debug(`Modèle OpenAI retiré migré : ${selectedModel} -> ${replacement}`);
     } catch (error) {
-        console.error('Erreur lors de la migration des modèles OpenAI retirés:', error);
+        console.error('Erreur lors de la migration des modèles retirés:', error);
     }
 }
 
@@ -438,8 +512,8 @@ async function handleExtensionInstalled(details) {
     // Effectuer la migration multi-provider si nécessaire
     await migrateToMultiProvider();
 
-    // Remplacer les modèles OpenAI retirés de la liste dans les réglages sauvegardés
-    await migrateRetiredOpenAIModels();
+    // Remplacer les modèles retirés de la liste dans les réglages sauvegardés
+    await migrateRetiredModels();
 
     // Firefox : publier le raccourci courant pour le raccourci prioritaire
     if (isFirefoxBrowser()) {

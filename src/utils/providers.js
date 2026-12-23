@@ -465,25 +465,32 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                 logo: 'images/openai-logo.png',
                 keyUrl: 'https://platform.openai.com/account/api-keys',
             },
-            // whisper-1, gpt-4o-mini-transcribe et gpt-4o-transcribe sont retirés de l'API
-            // OpenAI le 2027-02-26, avec gpt-transcribe pour remplaçant recommandé
-            transcriptionModels: [
-                { id: 'gpt-transcribe', name: 'gpt-transcribe', default: true },
-                { id: 'whisper-1', name: 'whisper-1' },
-                { id: 'gpt-4o-mini-transcribe', name: 'gpt-4o-mini-transcribe' },
-                { id: 'gpt-4o-transcribe', name: 'gpt-4o-transcribe' },
-            ],
-            // Modèles retirés : gpt-4.1-nano et gpt-4o (réglages migrés par background.js)
+            // whisper-1, gpt-4o-mini-transcribe et gpt-4o-transcribe, que l'API OpenAI arrête le
+            // 2027-02-26, sont retirés de la liste (réglages migrés par background.js)
+            transcriptionModels: [{ id: 'gpt-transcribe', name: 'gpt-transcribe', default: true }],
+            // Modèles retirés : gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano et
+            // gpt-5.4-nano, que l'API arrête, ainsi que gpt-5.4 et les gpt-5.6, encore servis mais
+            // plus chers que des modèles plus récents (réglages migrés par background.js).
+            // Les GPT-6 réfléchissent à l'effort « medium » par défaut. gpt-6-luna reçoit « none »,
+            // l'équivalent de gpt-4o-mini, qu'il remplace : la doc demande de retirer temperature à
+            // tout autre effort. gpt-6.2-sol refuse « none » (fiche du modèle) ; « low » est ce que
+            // le guide conseille à la place aux modèles GPT-6 qui le refusent
+            // (https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md)
             chatModels: [
-                { id: 'gpt-4o-mini', name: 'gpt-4o-mini', default: true },
-                { id: 'gpt-4.1-mini', name: 'gpt-4.1-mini' },
-                { id: 'gpt-4.1', name: 'gpt-4.1' },
-                { id: 'gpt-5.4-nano', name: 'gpt-5.4-nano' },
+                { id: 'gpt-6-luna', name: 'gpt-6-luna', default: true, reasoningEffort: 'none' },
+                {
+                    id: 'gpt-6.1-terra',
+                    name: 'gpt-6.1-terra',
+                    reasoningEffort: 'low',
+                    temperature: false,
+                },
+                {
+                    id: 'gpt-6.2-sol',
+                    name: 'gpt-6.2-sol',
+                    reasoningEffort: 'low',
+                    temperature: false,
+                },
                 { id: 'gpt-5.4-mini', name: 'gpt-5.4-mini' },
-                { id: 'gpt-5.4', name: 'gpt-5.4' },
-                { id: 'gpt-5.6-luna', name: 'gpt-5.6-luna' },
-                { id: 'gpt-5.6-terra', name: 'gpt-5.6-terra' },
-                { id: 'gpt-5.6-sol', name: 'gpt-5.6-sol' },
             ],
             supportsNoLog: false, // NoLog est uniquement pour LiteLLM, pas OpenAI
         },
@@ -494,10 +501,11 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                 transcription: 'https://api.mistral.ai/v1/audio/transcriptions',
                 chat: 'https://api.mistral.ai/v1/chat/completions',
             },
-            // Dictée en multipart, texte par chat/completions (API compatible OpenAI)
+            // Dictée en multipart, texte par chat/completions (API compatible OpenAI), mais
+            // message d'erreur à la racine de la réponse
             services: {
-                transcription: { format: 'openai-multipart' },
-                chat: { format: 'openai-chat' },
+                transcription: { format: 'openai-multipart', errors: 'mistral' },
+                chat: { format: 'openai-chat', errors: 'mistral' },
             },
             ui: {
                 order: 10,
@@ -509,11 +517,14 @@ globalThis.BabelFishAIProviders = (function (definitions) {
             transcriptionModels: [
                 { id: 'voxtral-mini-latest', name: 'Voxtral Mini', default: true },
             ],
+            // Codestral, arrêté le 2026-12-31 sans remplaçant indiqué par Mistral, et Mistral
+            // Medium, arrêté le 2027-04-30, sont retirés (réglages migrés par background.js).
+            // Mistral Large 4 réfléchit toujours, à l'effort « high » par défaut, et refuse
+            // « none » : « low » est son effort le plus bas
+            // (https://docs.mistral.ai/inference/conversations/reasoning)
             chatModels: [
                 { id: 'mistral-small-latest', name: 'Mistral Small', default: true },
-                { id: 'mistral-medium-latest', name: 'Mistral Medium' },
-                { id: 'mistral-large-latest', name: 'Mistral Large' },
-                { id: 'codestral-latest', name: 'Codestral' },
+                { id: 'mistral-large-latest', name: 'Mistral Large', reasoningEffort: 'low' },
                 { id: 'ministral-3b-latest', name: 'Ministral 3B' },
                 { id: 'ministral-8b-latest', name: 'Ministral 8B' },
                 { id: 'ministral-14b-latest', name: 'Ministral 14B' },
@@ -572,20 +583,19 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                 keyUrl: 'https://aistudio.google.com/apikey',
                 noteKey: 'geminiKeyNote',
             },
-            // Seul modèle de transcription de l'API (hors temps réel)
+            // gemini-transcribe-1 remplace gemini-3.5-transcribe (même format de requête, 37 % moins
+            // cher). Sans migration : un modèle enregistré qui n'est plus dans la liste laisse la
+            // place au modèle par défaut (resolveModel, api-utils.js)
             transcriptionModels: [
-                { id: 'gemini-3.5-transcribe', name: 'Gemini 3.5 Transcribe', default: true },
+                { id: 'gemini-transcribe-1', name: 'Gemini Transcribe 1', default: true },
             ],
-            // 3.8 Flash réfléchit au niveau « medium » par défaut (4 à 9 s par action texte
-            // mesurées), « low » répond en 1 à 2 s
+            // Flash-Lite, le moins cher et le plus rapide, réfléchit déjà au niveau « minimal » par
+            // défaut. Helium réfléchit au niveau « high » par défaut, 3.8 Flash au niveau « medium »
+            // (4 à 9 s par action texte mesurées) : « low » répond en 1 à 2 s avec 3.8 Flash
             chatModels: [
-                {
-                    id: 'gemini-3.8-flash',
-                    name: 'Gemini 3.8 Flash',
-                    default: true,
-                    reasoningEffort: 'low',
-                },
-                { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite' },
+                { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', default: true },
+                { id: 'gemini-helium', name: 'Gemini Helium', reasoningEffort: 'low' },
+                { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', reasoningEffort: 'low' },
             ],
             supportsNoLog: false,
         },

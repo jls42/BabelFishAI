@@ -6,10 +6,12 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     'use strict';
 
     // Variables internes au module
+    // Enregistreur de la dictée la plus récente. L'audio, lui, appartient à chaque dictée
+    // (setupMediaRecorderEvents) : une dictée peut démarrer pendant que la précédente est encore
+    // en transcription, et la fin de l'une ne doit rien changer à l'autre
     let mediaRecorder = null;
-    let audioChunks = [];
     let isRecording = false;
-    let isRecordingCanceled = false; // Pour suivre si l'enregistrement a été annulé
+    let isStarting = false; // Demande d'accès au micro en cours, avant le début de l'enregistrement
 
     // Constantes
     const ACTIONS = {
@@ -113,10 +115,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
         isRecording = false;
 
         if (stream) {
-            globalThis.BabelFishAIUtils.error.safeExecute(
-                () => stream.getTracks().forEach((track) => track.stop()),
-                'Erreur lors de la libération des ressources audio',
-            );
+            releaseMicrophone(stream);
             stream = null;
         }
     }
@@ -126,9 +125,9 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
      * @returns {Promise<boolean>} - Indique si le démarrage a réussi
      */
     async function startRecording() {
-        if (audioChunks.length > 0) {
-            audioChunks.length = 0;
-        }
+        // Un second appui avant l'accès au micro lancerait un enregistreur que rien n'arrêterait
+        if (isRecording || isStarting) return false;
+        isStarting = true;
 
         let stream = null;
 
@@ -158,22 +157,21 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
             };
 
             mediaRecorder = createMediaRecorder(stream, options);
-            setupMediaRecorderEvents(stream);
+            setupMediaRecorderEvents(mediaRecorder);
             isRecording = true;
 
             globalThis.BabelFishAI.ui.showBanner(
                 globalThis.BabelFishAIUtils.i18n.getMessage('bannerRecording'),
             );
 
-            globalThis.BabelFishAIUtils.error.safeExecute(
-                () => chrome.runtime.sendMessage({ action: ACTIONS.STARTED }),
-                "Impossible d'envoyer la notification de démarrage au background",
-            );
+            notifyBackground({ action: ACTIONS.STARTED });
 
             return true;
         } catch (error) {
             handleRecordingStartError(error, stream);
             return false;
+        } finally {
+            isStarting = false;
         }
     }
 
@@ -204,14 +202,11 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     }
 
     /**
-     * Configure les événements du MediaRecorder
-     * @param {MediaStream} stream - Le flux audio à configurer
+     * Configure les événements du MediaRecorder d'une dictée, qui garde son propre audio
+     * @param {MediaRecorder} recorder - L'enregistreur de la dictée
      */
-    function setupMediaRecorderEvents(stream) {
-        if (!mediaRecorder) {
-            console.error('MediaRecorder non initialisé');
-            return;
-        }
+    function setupMediaRecorderEvents(recorder) {
+        const chunks = [];
 
         // Configuration optimale pour l'enregistrement audio
         // Nous préférons des chunks plus petits pour un traitement plus fluide
@@ -225,7 +220,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
             // Vérification optimisée avec court-circuit
             if (event.data?.size > 0) {
                 // Utilisation d'un push pour ajouter le chunk
-                audioChunks.push(event.data);
+                chunks.push(event.data);
             }
         };
 
@@ -233,22 +228,21 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
         // Utilisation d'une fonction nommée pour faciliter le nettoyage
         const handleRecordingStopped = async () => {
             // S'assurer que isRecording est mis à false immédiatement
-            isRecording = false;
+            if (mediaRecorder === recorder) isRecording = false;
+            // Le micro n'a pas à rester ouvert pendant la transcription
+            releaseMicrophone(recorder.stream);
 
             let audioBlob = null; // Garder une référence pour le finally
 
             try {
                 // Sortie rapide en cas d'annulation (économie de traitement)
-                // Utilisation du chaînage optionnel pour cancelProcessing
-                if (isRecordingCanceled || mediaRecorder?.cancelProcessing) {
+                if (recorder.cancelProcessing) {
                     console.log("Enregistrement annulé par l'utilisateur, audio non traité"); // skipcq: JS-0002
-                    // Réinitialiser la variable d'annulation pour le prochain enregistrement
-                    isRecordingCanceled = false;
                     return; // Sortie propre sans traitement
                 }
 
                 // Créer et valider le blob audio
-                audioBlob = createAndValidateAudioBlob(audioChunks);
+                audioBlob = createAndValidateAudioBlob(chunks);
 
                 // Traiter l'audio enregistré - passage du blob par référence
                 await processRecordedAudio(audioBlob);
@@ -265,16 +259,13 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
                 }
 
                 // Nettoyer les ressources dans tous les cas (annulation, erreur, succès)
-                cleanupRecordingResources(stream);
+                cleanupRecordingResources(recorder);
             }
         };
 
         // Gestionnaire d'erreurs optimisé
         const handleRecordingError = (error) => {
             console.error('Erreur MediaRecorder:', error);
-
-            // S'assurer que isRecording est mis à false immédiatement
-            isRecording = false;
 
             // Formater le message d'erreur de manière cohérente
             const errorName = error?.name || 'MediaRecorder error';
@@ -287,20 +278,20 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
             );
 
             // Nettoyer immédiatement les ressources
-            cleanupRecordingResources(stream);
+            cleanupRecordingResources(recorder);
         };
 
         // Assigner les gestionnaires d'événements
-        mediaRecorder.ondataavailable = handleDataAvailable;
-        mediaRecorder.onstop = handleRecordingStopped;
-        mediaRecorder.onerror = handleRecordingError;
+        recorder.ondataavailable = handleDataAvailable;
+        recorder.onstop = handleRecordingStopped;
+        recorder.onerror = handleRecordingError;
 
         // Configuration d'un délai d'interrogation pour les chunks audio
         // Cela permet d'obtenir des chunks plus petits et plus fréquents pour un traitement plus fluide
-        if (typeof mediaRecorder.start === 'function') {
+        if (typeof recorder.start === 'function') {
             // Obtenir des données chaque seconde pour une meilleure gestion de la mémoire
             // au lieu d'attendre la fin de l'enregistrement
-            mediaRecorder.start(1000);
+            recorder.start(1000);
         }
     }
 
@@ -412,17 +403,12 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
             const noSpeechMsg =
                 globalThis.BabelFishAIUtils.i18n?.getMessage('bannerNoSpeech') ||
                 'Aucune voix détectée. Vérifiez votre microphone et réessayez.';
-            globalThis.BabelFishAIUtils.error.safeExecute(
+            await globalThis.BabelFishAIUtils.error.safeExecute(
                 () => globalThis.BabelFishAI.ui.showBanner(noSpeechMsg),
                 "Erreur lors de l'affichage de la bannière info no-speech",
             );
             // Auto-hide après 3s pour laisser le temps de lire.
-            setTimeout(() => {
-                globalThis.BabelFishAIUtils.error.safeExecute(
-                    () => globalThis.BabelFishAI.ui.hideBanner(),
-                    'Erreur lors de la dissimulation de la bannière',
-                );
-            }, 3000);
+            setTimeout(releaseBanner, 3000);
             return;
         }
 
@@ -433,50 +419,65 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
         );
 
         // 4. Cacher la bannière une fois toutes les opérations terminées avec succès
-        await globalThis.BabelFishAIUtils.error.safeExecute(
-            () => globalThis.BabelFishAI.ui.hideBanner(),
+        await releaseBanner();
+    }
+
+    /**
+     * Cache la bannière à la fin d'une dictée, ou la rend à celle qui enregistre déjà
+     * @returns {Promise<*>}
+     */
+    function releaseBanner() {
+        const { ui } = globalThis.BabelFishAI;
+        return globalThis.BabelFishAIUtils.error.safeExecute(
+            () =>
+                isRecording
+                    ? ui.showBanner(globalThis.BabelFishAIUtils.i18n.getMessage('bannerRecording'))
+                    : ui.hideBanner(),
             'Erreur lors de la dissimulation de la bannière',
         );
     }
 
     /**
-     * Nettoie les ressources après l'enregistrement
-     * @param {MediaStream} stream - Le flux audio à nettoyer
+     * Prévient le background sans attendre sa réponse : un échec n'arrête pas la dictée
+     * @param {{action: string, canceled: (boolean|undefined)}} message - Nouvel état de la dictée
+     */
+    function notifyBackground(message) {
+        const { safeExecute } = globalThis.BabelFishAIUtils.error;
+        /** @returns {Promise<*>} Réponse du background */
+        const send = () => chrome.runtime.sendMessage(message);
+        safeExecute(send, 'Background injoignable :', { propagateError: false }); // NOSONAR javascript:S9383 - safeExecute rattrape l'erreur : sa promesse ne rejette pas
+    }
+
+    /**
+     * Libère le micro d'une dictée
+     * @param {MediaStream} stream - Le flux audio de la dictée
+     */
+    function releaseMicrophone(stream) {
+        try {
+            stream.getTracks().forEach((track) => {
+                if (track.readyState === 'live') {
+                    track.stop();
+                }
+            });
+        } catch (e) {
+            console.error("Erreur lors de l'arrêt des pistes audio:", e);
+        }
+    }
+
+    /**
+     * Libère le micro d'une dictée, puis remet l'état à zéro si aucune autre n'a démarré depuis
+     * @param {MediaRecorder} recorder - L'enregistreur de la dictée terminée
      * @param {boolean} [wasCanceled=false] - Indique si l'enregistrement a été annulé
      */
-    function cleanupRecordingResources(stream, wasCanceled) {
-        // Réinitialiser l'état d'enregistrement immédiatement
+    function cleanupRecordingResources(recorder, wasCanceled = false) {
+        releaseMicrophone(recorder.stream);
+
+        // Une dictée plus récente garde son enregistreur, son état et l'icône rouge
+        if (mediaRecorder !== recorder) return;
         isRecording = false;
-
-        // 1. Informer le background script - Opération asynchrone qui ne doit pas bloquer
-        globalThis.BabelFishAIUtils.error.safeExecute(
-            () => {
-                // skipcq: JS-0125 - 'chrome' est un global fourni par le runtime d'extension Chrome/Firefox
-                chrome.runtime.sendMessage({
-                    action: ACTIONS.STOPPED,
-                    canceled: wasCanceled === true,
-                });
-            },
-            "Impossible d'envoyer le message d'arrêt au background",
-            { propagateError: false, isAsync: false },
-        );
-
-        // 2. Arrêter toutes les pistes audio du flux
-        if (stream && typeof stream.getTracks === 'function') {
-            try {
-                stream.getTracks().forEach((track) => {
-                    if (track.readyState === 'live') {
-                        track.stop();
-                    }
-                });
-            } catch (e) {
-                console.error("Erreur lors de l'arrêt des pistes audio:", e);
-            }
-        }
-
-        // 3. Réinitialiser les références
         mediaRecorder = null;
-        audioChunks = [];
+
+        notifyBackground({ action: ACTIONS.STOPPED, canceled: wasCanceled });
     }
 
     /**
@@ -492,28 +493,17 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
                 isRecording = false;
 
                 // Si on annule, on stocke cette information pour éviter le traitement dans l'événement onstop
-                if (cancelProcessing && mediaRecorder) {
-                    mediaRecorder.cancelProcessing = true;
-
-                    // En cas d'annulation, vider les chunks audio immédiatement
-                    if (isRecordingCanceled) {
-                        audioChunks = [];
-                    }
+                if (cancelProcessing) {
+                    const recorder = mediaRecorder;
+                    recorder.cancelProcessing = true;
 
                     // Afficher un message d'annulation dans le bandeau
                     // Le message sera masqué automatiquement par le setTimeout dans cancelRecording()
                     showCancellationBanner();
 
-                    // Informer le background script
-                    chrome.runtime.sendMessage({
-                        action: ACTIONS.STOPPED,
-                        canceled: true,
-                    });
-
-                    // Nettoyage des ressources d'enregistrement
-                    const stream = mediaRecorder.stream;
-                    mediaRecorder.stop();
-                    cleanupRecordingResources(stream, true);
+                    // Nettoyage des ressources d'enregistrement, et message au background script
+                    recorder.stop();
+                    cleanupRecordingResources(recorder, true);
 
                     // Ne pas continuer avec le reste de la fonction pour éviter un double appel à mediaRecorder.stop()
                     return true;
@@ -569,16 +559,14 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
      */
     function cancelRecording() {
         if (isCurrentlyRecording()) {
-            // Définir la variable d'annulation pour éviter le traitement de l'audio
-            isRecordingCanceled = true;
-
             // Restaurer immédiatement le focus avant même d'arrêter l'enregistrement
             globalThis.BabelFishAIUtils.focus.restoreFocusAndSelection(true, true);
 
             const result = stopRecording(true);
 
-            // Cacher automatiquement la bannière après 1 seconde
+            // Cacher automatiquement la bannière après 1 seconde, sauf si une dictée a démarré
             setTimeout(() => {
+                if (isRecording) return;
                 // Utiliser la fonction hideBanner exposée dans l'espace de noms global si disponible
                 // Utilisation du chaînage optionnel pour vérifier l'existence de la fonction hideBanner
                 if (typeof globalThis.BabelFishAI?.ui?.hideBanner === 'function') {
@@ -636,12 +624,6 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
         } catch (error) {
             console.error('Transcription error:', error);
             throw error;
-        } finally {
-            // Nettoyer les ressources spécifiques au module d'enregistrement
-            if (Array.isArray(audioChunks)) {
-                audioChunks.length = 0;
-            }
-            audioBlob = null;
         }
     }
 
@@ -655,11 +637,7 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     // prévenir le background, sinon le badge ⏺ de l'icône resterait affiché
     globalThis.addEventListener('pagehide', () => {
         if (!isRecording) return;
-        globalThis.BabelFishAIUtils.error.safeExecute(
-            () => chrome.runtime.sendMessage({ action: ACTIONS.STOPPED }),
-            "Impossible d'envoyer le message d'arrêt au background",
-            { propagateError: false },
-        );
+        notifyBackground({ action: ACTIONS.STOPPED });
     });
 
     exports.recording = {

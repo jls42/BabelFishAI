@@ -11,6 +11,19 @@ import { createSnapshots } from './snapshot.mjs';
 
 const TAB = { id: 7, url: 'https://chatgpt.com/', active: true };
 
+/**
+ * Jeu de stockage d'un provider, avec des modèles choisis dans ses réglages
+ * @param {'openai'|'mistral'|'custom'} providerId
+ * @param {Object} models - selectedTranscriptionModel et/ou selectedChatModel
+ * @returns {Object}
+ */
+function withModels(providerId, models) {
+    const storage = STORAGE[providerId];
+    const providers = { ...storage.providers };
+    providers[providerId] = { ...providers[providerId], ...models };
+    return { ...storage, providers };
+}
+
 // Contenus de stockage propres aux migrations
 const MIGRATIONS = {
     ...STORAGE,
@@ -24,27 +37,48 @@ const MIGRATIONS = {
         apiUrl: 'https://api.openai.com/v1/audio/transcriptions',
         translationApiUrl: 'https://api.openai.com/v1/chat/completions',
     },
-    'modele-gpt-4.1-nano': {
-        ...STORAGE.openai,
-        providers: {
-            ...STORAGE.openai.providers,
-            openai: { ...STORAGE.openai.providers.openai, selectedChatModel: 'gpt-4.1-nano' },
-        },
-    },
-    'modele-gpt-4o': {
-        ...STORAGE.openai,
-        providers: {
-            ...STORAGE.openai.providers,
-            openai: { ...STORAGE.openai.providers.openai, selectedChatModel: 'gpt-4o' },
-        },
-    },
-    'mistral-nomme-gpt-4o-intact': {
-        ...STORAGE.mistral,
-        providers: {
-            ...STORAGE.mistral.providers,
-            mistral: { ...STORAGE.mistral.providers.mistral, selectedChatModel: 'gpt-4o' },
-        },
-    },
+    'modele-gpt-4.1-nano': withModels('openai', { selectedChatModel: 'gpt-4.1-nano' }),
+    'modele-gpt-4o': withModels('openai', { selectedChatModel: 'gpt-4o' }),
+    'modele-gpt-4o-mini': withModels('openai', { selectedChatModel: 'gpt-4o-mini' }),
+    'modele-gpt-4.1': withModels('openai', { selectedChatModel: 'gpt-4.1' }),
+    'modele-gpt-4.1-mini': withModels('openai', { selectedChatModel: 'gpt-4.1-mini' }),
+    'modele-gpt-5.4-nano': withModels('openai', { selectedChatModel: 'gpt-5.4-nano' }),
+    'modeles-dictee-et-texte': withModels('openai', {
+        selectedTranscriptionModel: 'whisper-1',
+        selectedChatModel: 'gpt-4o-mini',
+    }),
+    'dictee-gpt-4o-transcribe': withModels('openai', {
+        selectedTranscriptionModel: 'gpt-4o-transcribe',
+    }),
+    'dictee-gpt-4o-mini-transcribe': withModels('openai', {
+        selectedTranscriptionModel: 'gpt-4o-mini-transcribe',
+    }),
+    'modele-openai-encore-servi': withModels('openai', {
+        selectedTranscriptionModel: 'gpt-transcribe',
+        selectedChatModel: 'gpt-5.4-mini',
+    }),
+    'modele-gpt-5.4': withModels('openai', { selectedChatModel: 'gpt-5.4' }),
+    'modele-gpt-5.6-luna': withModels('openai', { selectedChatModel: 'gpt-5.6-luna' }),
+    'modele-gpt-5.6-terra': withModels('openai', { selectedChatModel: 'gpt-5.6-terra' }),
+    'modele-gpt-5.6-sol': withModels('openai', { selectedChatModel: 'gpt-5.6-sol' }),
+    // Encore servi par l'API et rajouté par l'utilisateur dans ses modèles : gardé
+    'modele-gpt-5.6-sol-rajoute-intact': withModels('openai', {
+        selectedChatModel: 'gpt-5.6-sol',
+        chatModels: ['gpt-5.6-sol'],
+    }),
+    // Arrêté par l'API : migré même si l'utilisateur l'a rajouté
+    'modele-gpt-4o-rajoute': withModels('openai', {
+        selectedChatModel: 'gpt-4o',
+        chatModels: ['gpt-4o'],
+    }),
+    'modele-codestral': withModels('mistral', { selectedChatModel: 'codestral-latest' }),
+    'modele-mistral-medium': withModels('mistral', { selectedChatModel: 'mistral-medium-latest' }),
+    // Un proxy LiteLLM peut associer ces noms à d'autres modèles : rien ne change
+    'custom-modeles-retires-intacts': withModels('custom', {
+        selectedTranscriptionModel: 'whisper-1',
+        selectedChatModel: 'gpt-4o-mini',
+    }),
+    'mistral-nomme-gpt-4o-intact': withModels('mistral', { selectedChatModel: 'gpt-4o' }),
 };
 
 const requireFromTree = createRequire(import.meta.url);
@@ -169,6 +203,23 @@ function defineInstallTests({ env, matchSnapshot, freshBackground, emit, effects
         ['openai', 'update'],
         ['modele-gpt-4.1-nano', 'update'],
         ['modele-gpt-4o', 'update'],
+        ['modele-gpt-4o-mini', 'update'],
+        ['modele-gpt-4.1', 'update'],
+        ['modele-gpt-4.1-mini', 'update'],
+        ['modele-gpt-5.4-nano', 'update'],
+        ['modeles-dictee-et-texte', 'update'],
+        ['dictee-gpt-4o-transcribe', 'update'],
+        ['dictee-gpt-4o-mini-transcribe', 'update'],
+        ['modele-openai-encore-servi', 'update'],
+        ['modele-gpt-5.4', 'update'],
+        ['modele-gpt-5.6-luna', 'update'],
+        ['modele-gpt-5.6-terra', 'update'],
+        ['modele-gpt-5.6-sol', 'update'],
+        ['modele-gpt-5.6-sol-rajoute-intact', 'update'],
+        ['modele-gpt-4o-rajoute', 'update'],
+        ['modele-codestral', 'update'],
+        ['modele-mistral-medium', 'update'],
+        ['custom-modeles-retires-intacts', 'update'],
         ['mistral-nomme-gpt-4o-intact', 'update'],
     ];
     for (const [name, reason] of cases) {
@@ -479,7 +530,7 @@ const PROXY_CASES = {
                 method: 'POST',
                 redirect: 'follow',
                 headers: { ...FORGED_AUTH, ...JSON_HEADERS },
-                body: '{"model":"gemini-3.5-transcribe","store":false}',
+                body: '{"model":"gemini-transcribe-1","store":false}',
             },
         },
         responses: [{ json: { status: 'completed' } }],

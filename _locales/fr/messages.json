@@ -376,11 +376,11 @@
         "description": "Instructions pour changer le raccourci clavier"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "Modèle audio par défaut"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "Modèle de traduction par défaut"
     },
     "dialogTitle": {

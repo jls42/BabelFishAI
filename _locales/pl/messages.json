@@ -376,11 +376,11 @@
         "description": "Instrukcje dotyczące zmiany skrótu klawiaturowego"
     },
     "defaultAudioModel": {
-        "message": "whisper-1",
+        "message": "gpt-transcribe",
         "description": "Domyślny model audio"
     },
     "defaultTranslationModel": {
-        "message": "gpt-4o-mini",
+        "message": "gpt-6-luna",
         "description": "Domyślny model tłumaczenia"
     },
     "dialogTitle": {

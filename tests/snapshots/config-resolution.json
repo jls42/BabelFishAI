@@ -148,7 +148,7 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.8-flash",
+                "model": "gemini-3.5-flash-lite",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
             }
@@ -157,7 +157,7 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.5-transcribe",
+                "model": "gemini-transcribe-1",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
             }
@@ -189,7 +189,7 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.8-flash",
+                "model": "gemini-3.5-flash-lite",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
             }
@@ -198,7 +198,7 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.5-transcribe",
+                "model": "gemini-transcribe-1",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
             }
@@ -239,54 +239,13 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.5-transcribe",
+                "model": "gemini-transcribe-1",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
             }
         }
     },
     "configuration résolue : gemini": {
-        "getApiKey(chat)": {
-            "valeur": "{cle gemini}"
-        },
-        "getApiKey(transcription)": {
-            "valeur": "{cle gemini}"
-        },
-        "getApiKeyForProvider(custom)": {
-            "valeur": null
-        },
-        "getApiKeyForProvider(mistral)": {
-            "valeur": null
-        },
-        "getApiKeyForProvider(openai)": {
-            "valeur": null
-        },
-        "getOrFetchApiKey(chat)": {
-            "valeur": "{cle gemini}"
-        },
-        "getOrFetchApiKey(transcription)": {
-            "valeur": "{cle gemini}"
-        },
-        "resolveApiConfig(chat)": {
-            "valeur": {
-                "apiKey": "{cle gemini}",
-                "disableLogging": false,
-                "model": "gemini-3.8-flash",
-                "providerId": "gemini",
-                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-            }
-        },
-        "resolveApiConfig(transcription)": {
-            "valeur": {
-                "apiKey": "{cle gemini}",
-                "disableLogging": false,
-                "model": "gemini-3.5-transcribe",
-                "providerId": "gemini",
-                "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
-            }
-        }
-    },
-    "configuration résolue : gemini-flash-lite": {
         "getApiKey(chat)": {
             "valeur": "{cle gemini}"
         },
@@ -321,7 +280,89 @@
             "valeur": {
                 "apiKey": "{cle gemini}",
                 "disableLogging": false,
-                "model": "gemini-3.5-transcribe",
+                "model": "gemini-transcribe-1",
+                "providerId": "gemini",
+                "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
+            }
+        }
+    },
+    "configuration résolue : gemini-3.8-flash": {
+        "getApiKey(chat)": {
+            "valeur": "{cle gemini}"
+        },
+        "getApiKey(transcription)": {
+            "valeur": "{cle gemini}"
+        },
+        "getApiKeyForProvider(custom)": {
+            "valeur": null
+        },
+        "getApiKeyForProvider(mistral)": {
+            "valeur": null
+        },
+        "getApiKeyForProvider(openai)": {
+            "valeur": null
+        },
+        "getOrFetchApiKey(chat)": {
+            "valeur": "{cle gemini}"
+        },
+        "getOrFetchApiKey(transcription)": {
+            "valeur": "{cle gemini}"
+        },
+        "resolveApiConfig(chat)": {
+            "valeur": {
+                "apiKey": "{cle gemini}",
+                "disableLogging": false,
+                "model": "gemini-3.8-flash",
+                "providerId": "gemini",
+                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            }
+        },
+        "resolveApiConfig(transcription)": {
+            "valeur": {
+                "apiKey": "{cle gemini}",
+                "disableLogging": false,
+                "model": "gemini-transcribe-1",
+                "providerId": "gemini",
+                "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
+            }
+        }
+    },
+    "configuration résolue : gemini-dictee-retiree": {
+        "getApiKey(chat)": {
+            "valeur": "{cle gemini}"
+        },
+        "getApiKey(transcription)": {
+            "valeur": "{cle gemini}"
+        },
+        "getApiKeyForProvider(custom)": {
+            "valeur": null
+        },
+        "getApiKeyForProvider(mistral)": {
+            "valeur": null
+        },
+        "getApiKeyForProvider(openai)": {
+            "valeur": null
+        },
+        "getOrFetchApiKey(chat)": {
+            "valeur": "{cle gemini}"
+        },
+        "getOrFetchApiKey(transcription)": {
+            "valeur": "{cle gemini}"
+        },
+        "resolveApiConfig(chat)": {
+            "valeur": {
+                "apiKey": "{cle gemini}",
+                "disableLogging": false,
+                "model": "gemini-helium",
+                "providerId": "gemini",
+                "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+            }
+        },
+        "resolveApiConfig(transcription)": {
+            "valeur": {
+                "apiKey": "{cle gemini}",
+                "disableLogging": false,
+                "model": "gemini-transcribe-1",
                 "providerId": "gemini",
                 "url": "https://generativelanguage.googleapis.com/v1beta/interactions"
             }
@@ -353,7 +394,7 @@
             "valeur": {
                 "apiKey": "{cle litellm}",
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -394,7 +435,7 @@
             "valeur": {
                 "apiKey": "{cle openai}",
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -476,7 +517,7 @@
             "valeur": {
                 "apiKey": null,
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "constructor",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -518,6 +559,47 @@
                 "apiKey": "{cle mistral}",
                 "disableLogging": false,
                 "model": "mistral-small-latest",
+                "providerId": "mistral",
+                "url": "https://api.mistral.ai/v1/chat/completions"
+            }
+        },
+        "resolveApiConfig(transcription)": {
+            "valeur": {
+                "apiKey": "{cle mistral}",
+                "disableLogging": false,
+                "model": "voxtral-mini-latest",
+                "providerId": "mistral",
+                "url": "https://api.mistral.ai/v1/audio/transcriptions"
+            }
+        }
+    },
+    "configuration résolue : mistral-large": {
+        "getApiKey(chat)": {
+            "valeur": "{cle mistral}"
+        },
+        "getApiKey(transcription)": {
+            "valeur": "{cle mistral}"
+        },
+        "getApiKeyForProvider(custom)": {
+            "valeur": null
+        },
+        "getApiKeyForProvider(mistral)": {
+            "valeur": "{cle mistral}"
+        },
+        "getApiKeyForProvider(openai)": {
+            "valeur": null
+        },
+        "getOrFetchApiKey(chat)": {
+            "valeur": "{cle mistral}"
+        },
+        "getOrFetchApiKey(transcription)": {
+            "valeur": "{cle mistral}"
+        },
+        "resolveApiConfig(chat)": {
+            "valeur": {
+                "apiKey": "{cle mistral}",
+                "disableLogging": false,
+                "model": "mistral-large-latest",
                 "providerId": "mistral",
                 "url": "https://api.mistral.ai/v1/chat/completions"
             }
@@ -640,7 +722,7 @@
             "valeur": {
                 "apiKey": "{cle openai}",
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -690,7 +772,7 @@
             "valeur": {
                 "apiKey": "{cle openai}",
                 "disableLogging": false,
-                "model": "whisper-1",
+                "model": "gpt-transcribe",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/audio/transcriptions"
             }
@@ -722,7 +804,7 @@
             "valeur": {
                 "apiKey": "{cle openai}",
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -763,7 +845,7 @@
             "valeur": {
                 "apiKey": null,
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -804,7 +886,7 @@
             "valeur": {
                 "apiKey": null,
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -845,7 +927,7 @@
             "valeur": {
                 "apiKey": null,
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "provider-futur",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
@@ -886,7 +968,7 @@
             "valeur": {
                 "apiKey": null,
                 "disableLogging": false,
-                "model": "gpt-4o-mini",
+                "model": "gpt-6-luna",
                 "providerId": "openai",
                 "url": "https://api.openai.com/v1/chat/completions"
             }
