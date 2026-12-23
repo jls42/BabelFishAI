@@ -369,25 +369,42 @@ async function migrateToMultiProvider() {
 /**
  * Modèles retirés de la liste (src/utils/providers.js) et leur remplaçant, par réglage sauvegardé.
  * OpenAI : remplaçants officiels (https://developers.openai.com/api/docs/deprecations.md)
- * - gpt-4.1-nano : arrêt de l'API le 2026-10-23
+ * - gpt-4.1-nano : arrêt de l'API le 2026-10-23 (remplaçant officiel gpt-5.6-luna, retiré à son
+ *   tour : gpt-6-luna, son successeur)
  * - gpt-4o, gpt-4o-mini, gpt-4.1 et gpt-4.1-mini : arrêt le 2027-01-14
  * - whisper-1, gpt-4o-transcribe et gpt-4o-mini-transcribe : arrêt le 2027-02-26
  * - gpt-5.4-nano : arrêt le 2027-04-01
- * Mistral : Codestral s'arrête le 2026-12-31 sans remplaçant indiqué
- * (https://docs.mistral.ai/models), le modèle par défaut prend sa place.
+ * - gpt-5.6-luna, gpt-5.6-terra et gpt-5.6-sol : aucun arrêt annoncé, mais au moins deux fois plus
+ *   chers que leurs successeurs (https://developers.openai.com/api/docs/pricing.md, 2026-12-23).
+ *   Comme ils répondent encore, `customModels` garde celui que l'utilisateur a rajouté lui-même
+ * Mistral (https://docs.mistral.ai/models) :
+ * - Codestral s'arrête le 2026-12-31 sans remplaçant indiqué, le modèle par défaut prend sa place
+ * - Mistral Medium s'arrête le 2027-04-30, remplacé par Mistral Large 4
  * Rien pour Custom : un proxy LiteLLM peut associer ces noms de modèles à d'autres backends.
+ * Rien pour Gemini : son seul modèle retiré, celui de la dictée, laisse la place au modèle par
+ * défaut (resolveModel, api-utils.js).
  */
 const RETIRED_MODELS = [
     {
         providerId: 'openai',
         setting: 'selectedChatModel',
         replacements: new Map([
-            ['gpt-4.1-nano', 'gpt-5.6-luna'],
+            ['gpt-4.1-nano', 'gpt-6-luna'],
             ['gpt-4o', 'gpt-6-luna'],
             ['gpt-4o-mini', 'gpt-6-luna'],
             ['gpt-4.1', 'gpt-6-luna'],
             ['gpt-4.1-mini', 'gpt-6-luna'],
             ['gpt-5.4-nano', 'gpt-6-luna'],
+        ]),
+    },
+    {
+        providerId: 'openai',
+        setting: 'selectedChatModel',
+        customModels: 'chatModels',
+        replacements: new Map([
+            ['gpt-5.6-luna', 'gpt-6-luna'],
+            ['gpt-5.6-terra', 'gpt-6.1-terra'],
+            ['gpt-5.6-sol', 'gpt-6.2-sol'],
         ]),
     },
     {
@@ -402,9 +419,27 @@ const RETIRED_MODELS = [
     {
         providerId: 'mistral',
         setting: 'selectedChatModel',
-        replacements: new Map([['codestral-latest', 'mistral-small-latest']]),
+        replacements: new Map([
+            ['codestral-latest', 'mistral-small-latest'],
+            ['mistral-medium-latest', 'mistral-large-latest'],
+        ]),
     },
 ];
+
+/**
+ * Remplaçant du modèle enregistré, ou undefined s'il n'a pas été retiré ou s'il est à garder
+ * @param {Object|undefined} config - Configuration du provider
+ * @param {Object} retired - Entrée de RETIRED_MODELS
+ * @returns {string|undefined}
+ */
+function replacementFor(config, { setting, customModels, replacements }) {
+    // eslint-disable-next-line security/detect-object-injection -- setting vient de RETIRED_MODELS
+    const selectedModel = config?.[setting];
+    // eslint-disable-next-line security/detect-object-injection -- customModels vient de RETIRED_MODELS
+    const addedModels = customModels ? config?.[customModels] : [];
+    if (Array.isArray(addedModels) && addedModels.includes(selectedModel)) return undefined;
+    return replacements.get(selectedModel);
+}
 
 /**
  * Remplace les modèles sauvegardés qui ont été retirés de la liste de leur provider.
@@ -414,17 +449,17 @@ async function migrateRetiredModels() {
     try {
         const { providers } = await chrome.storage.sync.get('providers');
         let migrated = false;
-        for (const { providerId, setting, replacements } of RETIRED_MODELS) {
+        for (const retired of RETIRED_MODELS) {
+            const { providerId, setting } = retired;
             // eslint-disable-next-line security/detect-object-injection -- providerId vient de RETIRED_MODELS
             const config = providers?.[providerId];
-            // eslint-disable-next-line security/detect-object-injection -- setting vient de RETIRED_MODELS
-            const selectedModel = config?.[setting];
-            const replacement = replacements.get(selectedModel);
+            const replacement = replacementFor(config, retired);
             if (replacement) {
+                // eslint-disable-next-line security/detect-object-injection -- setting vient de RETIRED_MODELS
+                debug(`Modèle retiré migré (${providerId}) : ${config[setting]} -> ${replacement}`);
                 // eslint-disable-next-line security/detect-object-injection -- setting vient de RETIRED_MODELS
                 config[setting] = replacement;
                 migrated = true;
-                debug(`Modèle retiré migré (${providerId}) : ${selectedModel} -> ${replacement}`);
             }
         }
         if (!migrated) return;

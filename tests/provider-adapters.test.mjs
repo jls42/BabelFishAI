@@ -111,11 +111,11 @@ test('dictée au format gemini-interactions : corps et lecture', async () => {
         corps: await interactions.buildBody({
             audioBlob: new Blob([audio], { type: 'audio/webm;codecs=opus' }),
             filename: 'audio.webm',
-            model: 'gemini-3.5-transcribe',
+            model: 'gemini-transcribe-1',
         }),
         corpsSansType: await interactions.buildBody({
             audioBlob: new Blob([audio]),
-            model: 'gemini-3.5-transcribe',
+            model: 'gemini-transcribe-1',
         }),
         lectures: Object.fromEntries(
             Object.entries(GEMINI_INTERACTIONS).map(([name, data]) => [name, read(data)]),

@@ -67,6 +67,19 @@ export const STORAGE = {
         apiKey: '',
         disableLogging: true,
     },
+    // Mistral Large 4 réfléchit toujours : l'effort le plus bas part avec chaque action texte
+    'mistral-large': {
+        providers: providers({
+            mistral: {
+                enabled: true,
+                apiKey: KEYS.mistral,
+                selectedChatModel: 'mistral-large-latest',
+            },
+        }),
+        transcriptionProvider: 'mistral',
+        chatProvider: 'mistral',
+        apiKey: '',
+    },
     // OpenAI coupé mais sa clé reste dans son panneau ; sélection restée sur openai
     'mistral-seul-openai-residuelle': {
         providers: providers({
@@ -190,6 +203,20 @@ export const STORAGE = {
             enabled: true,
             apiKey: KEYS.gemini,
             selectedChatModel: 'gemini-3.5-flash-lite',
+        },
+    },
+    // Réglages Gemini enregistrés par une version antérieure : le modèle de dictée, retiré de la
+    // liste, laisse la place au modèle par défaut ; Helium reçoit son effort de réflexion
+    'gemini-dictee-retiree': {
+        providers: providers(),
+        transcriptionProvider: 'gemini',
+        chatProvider: 'gemini',
+        apiKey: '',
+        'extraProvider.gemini': {
+            enabled: true,
+            apiKey: KEYS.gemini,
+            selectedTranscriptionModel: 'gemini-3.5-transcribe',
+            selectedChatModel: 'gemini-helium',
         },
     },
     // Sélection écrite par une version plus récente, pour un provider inconnu de cette version

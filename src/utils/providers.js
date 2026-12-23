@@ -469,7 +469,8 @@ globalThis.BabelFishAIProviders = (function (definitions) {
             // 2027-02-26, sont retirés de la liste (réglages migrés par background.js)
             transcriptionModels: [{ id: 'gpt-transcribe', name: 'gpt-transcribe', default: true }],
             // Modèles retirés : gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano et
-            // gpt-5.4-nano (réglages migrés par background.js).
+            // gpt-5.4-nano, que l'API arrête, et les gpt-5.6, encore servis mais au moins deux fois
+            // plus chers que leurs successeurs (réglages migrés par background.js).
             // Les GPT-6 réfléchissent à l'effort « medium » par défaut. gpt-6-luna reçoit « none »,
             // l'équivalent de gpt-4o-mini, qu'il remplace : la doc n'accepte temperature qu'à cet
             // effort. gpt-6.2-sol refuse « none » ; « low » est l'effort conseillé pour une
@@ -490,9 +491,6 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                 },
                 { id: 'gpt-5.4-mini', name: 'gpt-5.4-mini' },
                 { id: 'gpt-5.4', name: 'gpt-5.4' },
-                { id: 'gpt-5.6-luna', name: 'gpt-5.6-luna' },
-                { id: 'gpt-5.6-terra', name: 'gpt-5.6-terra' },
-                { id: 'gpt-5.6-sol', name: 'gpt-5.6-sol' },
             ],
             supportsNoLog: false, // NoLog est uniquement pour LiteLLM, pas OpenAI
         },
@@ -518,12 +516,14 @@ globalThis.BabelFishAIProviders = (function (definitions) {
             transcriptionModels: [
                 { id: 'voxtral-mini-latest', name: 'Voxtral Mini', default: true },
             ],
-            // Codestral, arrêté le 2026-12-31 sans remplaçant indiqué par Mistral, est retiré
-            // (réglages migrés par background.js)
+            // Codestral, arrêté le 2026-12-31 sans remplaçant indiqué par Mistral, et Mistral
+            // Medium, arrêté le 2027-04-30, sont retirés (réglages migrés par background.js).
+            // Mistral Large 4 réfléchit toujours, à l'effort « high » par défaut, et refuse
+            // « none » : « low » est son effort le plus bas
+            // (https://docs.mistral.ai/inference/conversations/reasoning)
             chatModels: [
                 { id: 'mistral-small-latest', name: 'Mistral Small', default: true },
-                { id: 'mistral-medium-latest', name: 'Mistral Medium' },
-                { id: 'mistral-large-latest', name: 'Mistral Large' },
+                { id: 'mistral-large-latest', name: 'Mistral Large', reasoningEffort: 'low' },
                 { id: 'ministral-3b-latest', name: 'Ministral 3B' },
                 { id: 'ministral-8b-latest', name: 'Ministral 8B' },
                 { id: 'ministral-14b-latest', name: 'Ministral 14B' },
@@ -582,12 +582,14 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                 keyUrl: 'https://aistudio.google.com/apikey',
                 noteKey: 'geminiKeyNote',
             },
-            // Seul modèle de transcription de l'API (hors temps réel)
+            // gemini-transcribe-1 remplace gemini-3.5-transcribe (même format de requête, 37 % moins
+            // cher). Sans migration : un modèle enregistré qui n'est plus dans la liste laisse la
+            // place au modèle par défaut (resolveModel, api-utils.js)
             transcriptionModels: [
-                { id: 'gemini-3.5-transcribe', name: 'Gemini 3.5 Transcribe', default: true },
+                { id: 'gemini-transcribe-1', name: 'Gemini Transcribe 1', default: true },
             ],
             // 3.8 Flash réfléchit au niveau « medium » par défaut (4 à 9 s par action texte
-            // mesurées), « low » répond en 1 à 2 s
+            // mesurées), « low » répond en 1 à 2 s. Helium réfléchit au niveau « high » par défaut
             chatModels: [
                 {
                     id: 'gemini-3.8-flash',
@@ -595,6 +597,7 @@ globalThis.BabelFishAIProviders = (function (definitions) {
                     default: true,
                     reasoningEffort: 'low',
                 },
+                { id: 'gemini-helium', name: 'Gemini Helium', reasoningEffort: 'low' },
                 { id: 'gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite' },
             ],
             supportsNoLog: false,

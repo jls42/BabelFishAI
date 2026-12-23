@@ -152,8 +152,8 @@ globalThis.BabelFishAIUtils = globalThis.BabelFishAIUtils || {};
     }
 
     /**
-     * Appelle l'API de correction. Certains modèles qui raisonnent (ex. gpt-5.6-luna,
-     * effort « medium » par défaut) refusent temperature avec une erreur HTTP 400 :
+     * Appelle l'API de correction. Certains modèles qui raisonnent (ex. gpt-5.6-luna
+     * rajouté à la main, effort « medium » par défaut) refusent temperature avec une erreur HTTP 400 :
      * on réessaie alors une fois sans ce paramètre, et on le retient pour la session.
      * Un modèle déclaré sans temperature dans le registre ne la reçoit jamais.
      * @param {Object} apiOptions - Options de callApi, sans le body

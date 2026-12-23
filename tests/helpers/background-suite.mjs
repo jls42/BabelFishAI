@@ -57,7 +57,21 @@ const MIGRATIONS = {
         selectedTranscriptionModel: 'gpt-transcribe',
         selectedChatModel: 'gpt-5.4-mini',
     }),
+    'modele-gpt-5.6-luna': withModels('openai', { selectedChatModel: 'gpt-5.6-luna' }),
+    'modele-gpt-5.6-terra': withModels('openai', { selectedChatModel: 'gpt-5.6-terra' }),
+    'modele-gpt-5.6-sol': withModels('openai', { selectedChatModel: 'gpt-5.6-sol' }),
+    // Encore servi par l'API et rajouté par l'utilisateur dans ses modèles : gardé
+    'modele-gpt-5.6-sol-rajoute-intact': withModels('openai', {
+        selectedChatModel: 'gpt-5.6-sol',
+        chatModels: ['gpt-5.6-sol'],
+    }),
+    // Arrêté par l'API : migré même si l'utilisateur l'a rajouté
+    'modele-gpt-4o-rajoute': withModels('openai', {
+        selectedChatModel: 'gpt-4o',
+        chatModels: ['gpt-4o'],
+    }),
     'modele-codestral': withModels('mistral', { selectedChatModel: 'codestral-latest' }),
+    'modele-mistral-medium': withModels('mistral', { selectedChatModel: 'mistral-medium-latest' }),
     // Un proxy LiteLLM peut associer ces noms à d'autres modèles : rien ne change
     'custom-modeles-retires-intacts': withModels('custom', {
         selectedTranscriptionModel: 'whisper-1',
@@ -196,7 +210,13 @@ function defineInstallTests({ env, matchSnapshot, freshBackground, emit, effects
         ['dictee-gpt-4o-transcribe', 'update'],
         ['dictee-gpt-4o-mini-transcribe', 'update'],
         ['modele-openai-encore-servi', 'update'],
+        ['modele-gpt-5.6-luna', 'update'],
+        ['modele-gpt-5.6-terra', 'update'],
+        ['modele-gpt-5.6-sol', 'update'],
+        ['modele-gpt-5.6-sol-rajoute-intact', 'update'],
+        ['modele-gpt-4o-rajoute', 'update'],
         ['modele-codestral', 'update'],
+        ['modele-mistral-medium', 'update'],
         ['custom-modeles-retires-intacts', 'update'],
         ['mistral-nomme-gpt-4o-intact', 'update'],
     ];
@@ -508,7 +528,7 @@ const PROXY_CASES = {
                 method: 'POST',
                 redirect: 'follow',
                 headers: { ...FORGED_AUTH, ...JSON_HEADERS },
-                body: '{"model":"gemini-3.5-transcribe","store":false}',
+                body: '{"model":"gemini-transcribe-1","store":false}',
             },
         },
         responses: [{ json: { status: 'completed' } }],

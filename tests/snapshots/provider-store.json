@@ -56,6 +56,14 @@
             "cle": "{cle gemini}",
             "provider": "gemini"
         },
+        "gemini-dictee-retiree (chat)": {
+            "cle": "{cle gemini}",
+            "provider": "gemini"
+        },
+        "gemini-dictee-retiree (transcription)": {
+            "cle": "{cle gemini}",
+            "provider": "gemini"
+        },
         "gemini-flash-lite (chat)": {
             "cle": "{cle gemini}",
             "provider": "gemini"
@@ -101,6 +109,14 @@
             "provider": "mistral"
         },
         "mistral (transcription)": {
+            "cle": "{cle mistral}",
+            "provider": "mistral"
+        },
+        "mistral-large (chat)": {
+            "cle": "{cle mistral}",
+            "provider": "mistral"
+        },
+        "mistral-large (transcription)": {
             "cle": "{cle mistral}",
             "provider": "mistral"
         },

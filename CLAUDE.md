@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-BabelFishAI is a browser extension (Manifest V3) for AI-powered voice transcription and translation. Supports **Chrome** and **Firefox** from the same codebase. Providers : OpenAI (gpt-transcribe/Whisper, GPT), Mistral (Voxtral, Mistral), Gemini (Gemini 3.5 Transcribe, Gemini 3.8 Flash, depuis la 1.2.0) and Custom/LiteLLM for alternative AI providers. Supports 15 languages.
+BabelFishAI is a browser extension (Manifest V3) for AI-powered voice transcription and translation. Supports **Chrome** and **Firefox** from the same codebase. Providers : OpenAI (gpt-transcribe, GPT), Mistral (Voxtral, Mistral), Gemini (Gemini Transcribe 1, Gemini 3.8 Flash, depuis la 1.2.0) and Custom/LiteLLM for alternative AI providers. Supports 15 languages.
 
 **Primary Language:** French (for comments, documentation, and user-facing messages)
 

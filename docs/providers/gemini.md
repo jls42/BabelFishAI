@@ -1,6 +1,6 @@
 # Provider Gemini (Google)
 
-Fiche datée et sourcée : chaque fait vient de la documentation officielle relue le 29/09/2026 ou d'une mesure avec une vraie clé le même jour. Les identifiants de modèles et les limites évoluent : revérifier sur les pages citées avant toute modification du registre (`src/utils/providers.js`).
+Fiche datée et sourcée : sauf autre date indiquée, chaque fait vient de la documentation officielle relue le 29/09/2026 ou d'une mesure avec une vraie clé le même jour. Les identifiants de modèles et les limites évoluent : revérifier sur les pages citées avant toute modification du registre (`src/utils/providers.js`).
 
 ## Services et API
 
@@ -18,12 +18,17 @@ Fiche datée et sourcée : chaque fait vient de la documentation officielle relu
 
 ## Modèles (registre)
 
-| Service        | Modèle                  | Remarques                                                                                                                                         |
-| -------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dictée         | `gemini-3.5-transcribe` | seul modèle de transcription hors temps réel ; aucune date d'arrêt annoncée ([dépréciations](https://ai.google.dev/gemini-api/docs/deprecations)) |
-| Texte (défaut) | `gemini-3.8-flash`      | Flash le plus récent (02/09/2026), `reasoning_effort: "low"`                                                                                      |
-| Texte          | `gemini-3.5-flash-lite` | Flash-Lite le plus récent (21/07/2026), le plus rapide                                                                                            |
+Relus le 23/12/2026 : [tarifs](https://ai.google.dev/gemini-api/docs/pricing), [dépréciations](https://ai.google.dev/gemini-api/docs/deprecations) (aucune date d'arrêt annoncée pour ces quatre modèles) et [choix d'un modèle](https://ai.google.dev/gemini-api/docs/choosing-a-model). Prix en dollars, offre payante, entrée / sortie par million de jetons.
 
+| Service        | Modèle                  | Prix                                        | Remarques                                                                                        |
+| -------------- | ----------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Dictée         | `gemini-transcribe-1`   | environ 0,0032 par minute                   | publié le 10/12/2026                                                                             |
+| Texte (défaut) | `gemini-3.8-flash`      | 0,75 / 3,75, puis 1,50 / 7,50 au 01/01/2027 | `reasoning_effort: "low"`                                                                        |
+| Texte          | `gemini-helium`         | 1,50 / 7,50                                 | publié le 18/12/2026, successeur que Google recommande pour 3.8 Flash, `reasoning_effort: "low"` |
+| Texte          | `gemini-3.5-flash-lite` | 0,30 / 2,50                                 | Flash-Lite le plus récent (21/07/2026), le plus rapide                                           |
+
+- **`gemini-3.5-transcribe` remplacé par `gemini-transcribe-1`** : « drop-in upgrade from `gemini-3.5-transcribe` using the same request schema » ([fiche du modèle](https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-1)), 37 % moins cher ([notes de version](https://ai.google.dev/gemini-api/docs/changelog), 10/12/2026), `verbatim` toujours par défaut et `audio/webm` toujours accepté. Aucun appel réel n'a encore été fait avec lui : les mesures de dictée de cette fiche portent sur `gemini-3.5-transcribe`.
+- **`gemini-helium` plutôt que `gemini-4-hydrogen`** : même prix, et Helium lui succède (notes de version, 18/12/2026). Il réfléchit au niveau `high` par défaut et accepte aussi `minimal`, que Hydrogen refuse. `low` est repris de 3.8 Flash ; `minimal`, conseillé entre autres pour la traduction, reste à comparer avec une vraie clé.
 - **Pas de 3.8 Flash-Lite pour le texte** : `gemini-3.8-flash-lite-tts` est un modèle de synthèse vocale ([modèles](https://ai.google.dev/gemini-api/docs/models)).
 - **`temperature` jamais envoyée** : « Strip `temperature`, `top_p`, and `top_k` from generation configs » ([Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/latest-model)). Mesuré : la couche compatible l'accepte encore, mais elle est dépréciée.
 - **Réflexion** : 3.8 Flash réfléchit au niveau `medium` par défaut ; `minimal` n'existe pas pour lui, et « Reasoning cannot be turned off for Gemini 2.5 Pro or 3 models » ([compatibilité OpenAI](https://ai.google.dev/gemini-api/docs/openai)). Banc des trois actions texte de l'extension (consignes inchangées), 29/09 : `medium` 4 à 9 s ; `low` 1,1 à 2,1 s ; 3.5 Flash-Lite 0,6 à 0,8 s. En `low`, la traduction est parfois trop littérale.
@@ -31,7 +36,7 @@ Fiche datée et sourcée : chaque fait vient de la documentation officielle relu
 
 ## Limites mesurées
 
-- **Durée** : « Standard unary requests support audio files up to 1 hour » (guide de transcription). Mesuré : 14 min 17 s (corps de 19,9 Mo) transcrites en 12,5 s ; 2 min en 2,3 s.
+- **Durée** : jusqu'à 8 heures par requête pour `gemini-transcribe-1` ([guide de transcription](https://ai.google.dev/gemini-api/docs/transcribe), relu le 23/12/2026). Mesuré avec `gemini-3.5-transcribe` : 14 min 17 s (corps de 19,9 Mo) transcrites en 12,5 s ; 2 min en 2,3 s.
 - **Taille** : la doc annonce « Maximum request size is 20 MB total » ([compréhension audio](https://ai.google.dev/gemini-api/docs/audio)), mais l'API a accepté un corps de 29,4 Mo (mesuré le 29/09). L'extension n'impose donc aucune limite avant l'envoi ; un refus de l'API s'affiche comme toute erreur HTTP.
 
 ## Erreurs

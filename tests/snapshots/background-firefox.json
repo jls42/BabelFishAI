@@ -4619,7 +4619,7 @@
                                 "apiKey": "{cle openai}",
                                 "chatModels": [],
                                 "enabled": true,
-                                "selectedChatModel": "gpt-5.6-luna",
+                                "selectedChatModel": "gpt-6-luna",
                                 "transcriptionModels": []
                             }
                         }
@@ -4664,7 +4664,7 @@
                     "apiKey": "{cle openai}",
                     "chatModels": [],
                     "enabled": true,
-                    "selectedChatModel": "gpt-5.6-luna",
+                    "selectedChatModel": "gpt-6-luna",
                     "transcriptionModels": []
                 }
             },
@@ -5295,6 +5295,322 @@
             "transcriptionProvider": "openai"
         }
     },
+    "onInstalled (update) : modele-gpt-4o-rajoute": {
+        "effets": [
+            {
+                "api": "contextMenus.removeAll",
+                "args": []
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "rephraseSelection",
+                        "title": "Reformuler la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "correctSelection",
+                        "title": "Corriger l'orthographe"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateMenu",
+                        "title": "Traduire la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_en",
+                        "parentId": "translateMenu",
+                        "title": "English (en)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_fr",
+                        "parentId": "translateMenu",
+                        "title": "Français (fr)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_es",
+                        "parentId": "translateMenu",
+                        "title": "Español (es)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pt",
+                        "parentId": "translateMenu",
+                        "title": "Português (pt)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_zh",
+                        "parentId": "translateMenu",
+                        "title": "中文 (zh)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_hi",
+                        "parentId": "translateMenu",
+                        "title": "हिंदी (hi)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ar",
+                        "parentId": "translateMenu",
+                        "title": "العربية (ar)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_it",
+                        "parentId": "translateMenu",
+                        "title": "Italiano (it)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_de",
+                        "parentId": "translateMenu",
+                        "title": "Deutsch (de)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_sv",
+                        "parentId": "translateMenu",
+                        "title": "Svenska (sv)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pl",
+                        "parentId": "translateMenu",
+                        "title": "Polski (pl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_nl",
+                        "parentId": "translateMenu",
+                        "title": "Nederlands (nl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ro",
+                        "parentId": "translateMenu",
+                        "title": "Română (ro)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ja",
+                        "parentId": "translateMenu",
+                        "title": "日本語 (ja)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ko",
+                        "parentId": "translateMenu",
+                        "title": "한국어 (ko)"
+                    }
+                ]
+            },
+            {
+                "api": "storage.sync.set",
+                "args": [
+                    {
+                        "providers": {
+                            "custom": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "chatUrl": "",
+                                "enabled": false,
+                                "transcriptionModels": [],
+                                "transcriptionUrl": ""
+                            },
+                            "mistral": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "enabled": false,
+                                "transcriptionModels": []
+                            },
+                            "openai": {
+                                "apiKey": "{cle openai}",
+                                "chatModels": [
+                                    "gpt-4o"
+                                ],
+                                "enabled": true,
+                                "selectedChatModel": "gpt-6-luna",
+                                "transcriptionModels": []
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "api": "commands.getAll",
+                "args": []
+            },
+            {
+                "api": "storage.local.set",
+                "args": [
+                    {
+                        "executeActionShortcut": "Ctrl+Shift+1"
+                    }
+                ]
+            }
+        ],
+        "local": {
+            "executeActionShortcut": "Ctrl+Shift+1"
+        },
+        "sync": {
+            "apiKey": "{cle openai}",
+            "chatProvider": "openai",
+            "providers": {
+                "custom": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "chatUrl": "",
+                    "enabled": false,
+                    "transcriptionModels": [],
+                    "transcriptionUrl": ""
+                },
+                "mistral": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "enabled": false,
+                    "transcriptionModels": []
+                },
+                "openai": {
+                    "apiKey": "{cle openai}",
+                    "chatModels": [
+                        "gpt-4o"
+                    ],
+                    "enabled": true,
+                    "selectedChatModel": "gpt-6-luna",
+                    "transcriptionModels": []
+                }
+            },
+            "transcriptionProvider": "openai"
+        }
+    },
     "onInstalled (update) : modele-gpt-5.4-nano": {
         "effets": [
             {
@@ -5605,6 +5921,1538 @@
                 }
             },
             "transcriptionProvider": "openai"
+        }
+    },
+    "onInstalled (update) : modele-gpt-5.6-luna": {
+        "effets": [
+            {
+                "api": "contextMenus.removeAll",
+                "args": []
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "rephraseSelection",
+                        "title": "Reformuler la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "correctSelection",
+                        "title": "Corriger l'orthographe"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateMenu",
+                        "title": "Traduire la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_en",
+                        "parentId": "translateMenu",
+                        "title": "English (en)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_fr",
+                        "parentId": "translateMenu",
+                        "title": "Français (fr)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_es",
+                        "parentId": "translateMenu",
+                        "title": "Español (es)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pt",
+                        "parentId": "translateMenu",
+                        "title": "Português (pt)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_zh",
+                        "parentId": "translateMenu",
+                        "title": "中文 (zh)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_hi",
+                        "parentId": "translateMenu",
+                        "title": "हिंदी (hi)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ar",
+                        "parentId": "translateMenu",
+                        "title": "العربية (ar)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_it",
+                        "parentId": "translateMenu",
+                        "title": "Italiano (it)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_de",
+                        "parentId": "translateMenu",
+                        "title": "Deutsch (de)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_sv",
+                        "parentId": "translateMenu",
+                        "title": "Svenska (sv)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pl",
+                        "parentId": "translateMenu",
+                        "title": "Polski (pl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_nl",
+                        "parentId": "translateMenu",
+                        "title": "Nederlands (nl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ro",
+                        "parentId": "translateMenu",
+                        "title": "Română (ro)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ja",
+                        "parentId": "translateMenu",
+                        "title": "日本語 (ja)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ko",
+                        "parentId": "translateMenu",
+                        "title": "한국어 (ko)"
+                    }
+                ]
+            },
+            {
+                "api": "storage.sync.set",
+                "args": [
+                    {
+                        "providers": {
+                            "custom": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "chatUrl": "",
+                                "enabled": false,
+                                "transcriptionModels": [],
+                                "transcriptionUrl": ""
+                            },
+                            "mistral": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "enabled": false,
+                                "transcriptionModels": []
+                            },
+                            "openai": {
+                                "apiKey": "{cle openai}",
+                                "chatModels": [],
+                                "enabled": true,
+                                "selectedChatModel": "gpt-6-luna",
+                                "transcriptionModels": []
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "api": "commands.getAll",
+                "args": []
+            },
+            {
+                "api": "storage.local.set",
+                "args": [
+                    {
+                        "executeActionShortcut": "Ctrl+Shift+1"
+                    }
+                ]
+            }
+        ],
+        "local": {
+            "executeActionShortcut": "Ctrl+Shift+1"
+        },
+        "sync": {
+            "apiKey": "{cle openai}",
+            "chatProvider": "openai",
+            "providers": {
+                "custom": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "chatUrl": "",
+                    "enabled": false,
+                    "transcriptionModels": [],
+                    "transcriptionUrl": ""
+                },
+                "mistral": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "enabled": false,
+                    "transcriptionModels": []
+                },
+                "openai": {
+                    "apiKey": "{cle openai}",
+                    "chatModels": [],
+                    "enabled": true,
+                    "selectedChatModel": "gpt-6-luna",
+                    "transcriptionModels": []
+                }
+            },
+            "transcriptionProvider": "openai"
+        }
+    },
+    "onInstalled (update) : modele-gpt-5.6-sol": {
+        "effets": [
+            {
+                "api": "contextMenus.removeAll",
+                "args": []
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "rephraseSelection",
+                        "title": "Reformuler la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "correctSelection",
+                        "title": "Corriger l'orthographe"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateMenu",
+                        "title": "Traduire la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_en",
+                        "parentId": "translateMenu",
+                        "title": "English (en)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_fr",
+                        "parentId": "translateMenu",
+                        "title": "Français (fr)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_es",
+                        "parentId": "translateMenu",
+                        "title": "Español (es)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pt",
+                        "parentId": "translateMenu",
+                        "title": "Português (pt)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_zh",
+                        "parentId": "translateMenu",
+                        "title": "中文 (zh)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_hi",
+                        "parentId": "translateMenu",
+                        "title": "हिंदी (hi)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ar",
+                        "parentId": "translateMenu",
+                        "title": "العربية (ar)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_it",
+                        "parentId": "translateMenu",
+                        "title": "Italiano (it)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_de",
+                        "parentId": "translateMenu",
+                        "title": "Deutsch (de)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_sv",
+                        "parentId": "translateMenu",
+                        "title": "Svenska (sv)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pl",
+                        "parentId": "translateMenu",
+                        "title": "Polski (pl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_nl",
+                        "parentId": "translateMenu",
+                        "title": "Nederlands (nl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ro",
+                        "parentId": "translateMenu",
+                        "title": "Română (ro)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ja",
+                        "parentId": "translateMenu",
+                        "title": "日本語 (ja)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ko",
+                        "parentId": "translateMenu",
+                        "title": "한국어 (ko)"
+                    }
+                ]
+            },
+            {
+                "api": "storage.sync.set",
+                "args": [
+                    {
+                        "providers": {
+                            "custom": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "chatUrl": "",
+                                "enabled": false,
+                                "transcriptionModels": [],
+                                "transcriptionUrl": ""
+                            },
+                            "mistral": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "enabled": false,
+                                "transcriptionModels": []
+                            },
+                            "openai": {
+                                "apiKey": "{cle openai}",
+                                "chatModels": [],
+                                "enabled": true,
+                                "selectedChatModel": "gpt-6.2-sol",
+                                "transcriptionModels": []
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "api": "commands.getAll",
+                "args": []
+            },
+            {
+                "api": "storage.local.set",
+                "args": [
+                    {
+                        "executeActionShortcut": "Ctrl+Shift+1"
+                    }
+                ]
+            }
+        ],
+        "local": {
+            "executeActionShortcut": "Ctrl+Shift+1"
+        },
+        "sync": {
+            "apiKey": "{cle openai}",
+            "chatProvider": "openai",
+            "providers": {
+                "custom": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "chatUrl": "",
+                    "enabled": false,
+                    "transcriptionModels": [],
+                    "transcriptionUrl": ""
+                },
+                "mistral": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "enabled": false,
+                    "transcriptionModels": []
+                },
+                "openai": {
+                    "apiKey": "{cle openai}",
+                    "chatModels": [],
+                    "enabled": true,
+                    "selectedChatModel": "gpt-6.2-sol",
+                    "transcriptionModels": []
+                }
+            },
+            "transcriptionProvider": "openai"
+        }
+    },
+    "onInstalled (update) : modele-gpt-5.6-sol-rajoute-intact": {
+        "effets": [
+            {
+                "api": "contextMenus.removeAll",
+                "args": []
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "rephraseSelection",
+                        "title": "Reformuler la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "correctSelection",
+                        "title": "Corriger l'orthographe"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateMenu",
+                        "title": "Traduire la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_en",
+                        "parentId": "translateMenu",
+                        "title": "English (en)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_fr",
+                        "parentId": "translateMenu",
+                        "title": "Français (fr)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_es",
+                        "parentId": "translateMenu",
+                        "title": "Español (es)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pt",
+                        "parentId": "translateMenu",
+                        "title": "Português (pt)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_zh",
+                        "parentId": "translateMenu",
+                        "title": "中文 (zh)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_hi",
+                        "parentId": "translateMenu",
+                        "title": "हिंदी (hi)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ar",
+                        "parentId": "translateMenu",
+                        "title": "العربية (ar)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_it",
+                        "parentId": "translateMenu",
+                        "title": "Italiano (it)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_de",
+                        "parentId": "translateMenu",
+                        "title": "Deutsch (de)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_sv",
+                        "parentId": "translateMenu",
+                        "title": "Svenska (sv)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pl",
+                        "parentId": "translateMenu",
+                        "title": "Polski (pl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_nl",
+                        "parentId": "translateMenu",
+                        "title": "Nederlands (nl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ro",
+                        "parentId": "translateMenu",
+                        "title": "Română (ro)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ja",
+                        "parentId": "translateMenu",
+                        "title": "日本語 (ja)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ko",
+                        "parentId": "translateMenu",
+                        "title": "한국어 (ko)"
+                    }
+                ]
+            },
+            {
+                "api": "commands.getAll",
+                "args": []
+            },
+            {
+                "api": "storage.local.set",
+                "args": [
+                    {
+                        "executeActionShortcut": "Ctrl+Shift+1"
+                    }
+                ]
+            }
+        ],
+        "local": {
+            "executeActionShortcut": "Ctrl+Shift+1"
+        },
+        "sync": {
+            "apiKey": "{cle openai}",
+            "chatProvider": "openai",
+            "providers": {
+                "custom": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "chatUrl": "",
+                    "enabled": false,
+                    "transcriptionModels": [],
+                    "transcriptionUrl": ""
+                },
+                "mistral": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "enabled": false,
+                    "transcriptionModels": []
+                },
+                "openai": {
+                    "apiKey": "{cle openai}",
+                    "chatModels": [
+                        "gpt-5.6-sol"
+                    ],
+                    "enabled": true,
+                    "selectedChatModel": "gpt-5.6-sol",
+                    "transcriptionModels": []
+                }
+            },
+            "transcriptionProvider": "openai"
+        }
+    },
+    "onInstalled (update) : modele-gpt-5.6-terra": {
+        "effets": [
+            {
+                "api": "contextMenus.removeAll",
+                "args": []
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "rephraseSelection",
+                        "title": "Reformuler la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "correctSelection",
+                        "title": "Corriger l'orthographe"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateMenu",
+                        "title": "Traduire la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_en",
+                        "parentId": "translateMenu",
+                        "title": "English (en)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_fr",
+                        "parentId": "translateMenu",
+                        "title": "Français (fr)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_es",
+                        "parentId": "translateMenu",
+                        "title": "Español (es)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pt",
+                        "parentId": "translateMenu",
+                        "title": "Português (pt)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_zh",
+                        "parentId": "translateMenu",
+                        "title": "中文 (zh)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_hi",
+                        "parentId": "translateMenu",
+                        "title": "हिंदी (hi)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ar",
+                        "parentId": "translateMenu",
+                        "title": "العربية (ar)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_it",
+                        "parentId": "translateMenu",
+                        "title": "Italiano (it)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_de",
+                        "parentId": "translateMenu",
+                        "title": "Deutsch (de)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_sv",
+                        "parentId": "translateMenu",
+                        "title": "Svenska (sv)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pl",
+                        "parentId": "translateMenu",
+                        "title": "Polski (pl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_nl",
+                        "parentId": "translateMenu",
+                        "title": "Nederlands (nl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ro",
+                        "parentId": "translateMenu",
+                        "title": "Română (ro)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ja",
+                        "parentId": "translateMenu",
+                        "title": "日本語 (ja)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ko",
+                        "parentId": "translateMenu",
+                        "title": "한국어 (ko)"
+                    }
+                ]
+            },
+            {
+                "api": "storage.sync.set",
+                "args": [
+                    {
+                        "providers": {
+                            "custom": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "chatUrl": "",
+                                "enabled": false,
+                                "transcriptionModels": [],
+                                "transcriptionUrl": ""
+                            },
+                            "mistral": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "enabled": false,
+                                "transcriptionModels": []
+                            },
+                            "openai": {
+                                "apiKey": "{cle openai}",
+                                "chatModels": [],
+                                "enabled": true,
+                                "selectedChatModel": "gpt-6.1-terra",
+                                "transcriptionModels": []
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "api": "commands.getAll",
+                "args": []
+            },
+            {
+                "api": "storage.local.set",
+                "args": [
+                    {
+                        "executeActionShortcut": "Ctrl+Shift+1"
+                    }
+                ]
+            }
+        ],
+        "local": {
+            "executeActionShortcut": "Ctrl+Shift+1"
+        },
+        "sync": {
+            "apiKey": "{cle openai}",
+            "chatProvider": "openai",
+            "providers": {
+                "custom": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "chatUrl": "",
+                    "enabled": false,
+                    "transcriptionModels": [],
+                    "transcriptionUrl": ""
+                },
+                "mistral": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "enabled": false,
+                    "transcriptionModels": []
+                },
+                "openai": {
+                    "apiKey": "{cle openai}",
+                    "chatModels": [],
+                    "enabled": true,
+                    "selectedChatModel": "gpt-6.1-terra",
+                    "transcriptionModels": []
+                }
+            },
+            "transcriptionProvider": "openai"
+        }
+    },
+    "onInstalled (update) : modele-mistral-medium": {
+        "effets": [
+            {
+                "api": "contextMenus.removeAll",
+                "args": []
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "rephraseSelection",
+                        "title": "Reformuler la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "correctSelection",
+                        "title": "Corriger l'orthographe"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateMenu",
+                        "title": "Traduire la sélection"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_en",
+                        "parentId": "translateMenu",
+                        "title": "English (en)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_fr",
+                        "parentId": "translateMenu",
+                        "title": "Français (fr)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_es",
+                        "parentId": "translateMenu",
+                        "title": "Español (es)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pt",
+                        "parentId": "translateMenu",
+                        "title": "Português (pt)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_zh",
+                        "parentId": "translateMenu",
+                        "title": "中文 (zh)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_hi",
+                        "parentId": "translateMenu",
+                        "title": "हिंदी (hi)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ar",
+                        "parentId": "translateMenu",
+                        "title": "العربية (ar)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_it",
+                        "parentId": "translateMenu",
+                        "title": "Italiano (it)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_de",
+                        "parentId": "translateMenu",
+                        "title": "Deutsch (de)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_sv",
+                        "parentId": "translateMenu",
+                        "title": "Svenska (sv)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_pl",
+                        "parentId": "translateMenu",
+                        "title": "Polski (pl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_nl",
+                        "parentId": "translateMenu",
+                        "title": "Nederlands (nl)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ro",
+                        "parentId": "translateMenu",
+                        "title": "Română (ro)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ja",
+                        "parentId": "translateMenu",
+                        "title": "日本語 (ja)"
+                    }
+                ]
+            },
+            {
+                "api": "contextMenus.create",
+                "args": [
+                    {
+                        "contexts": [
+                            "selection"
+                        ],
+                        "id": "translateSelection_ko",
+                        "parentId": "translateMenu",
+                        "title": "한국어 (ko)"
+                    }
+                ]
+            },
+            {
+                "api": "storage.sync.set",
+                "args": [
+                    {
+                        "providers": {
+                            "custom": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "chatUrl": "",
+                                "enabled": false,
+                                "transcriptionModels": [],
+                                "transcriptionUrl": ""
+                            },
+                            "mistral": {
+                                "apiKey": "{cle mistral}",
+                                "chatModels": [],
+                                "enabled": true,
+                                "selectedChatModel": "mistral-large-latest",
+                                "transcriptionModels": []
+                            },
+                            "openai": {
+                                "apiKey": "",
+                                "chatModels": [],
+                                "enabled": false,
+                                "transcriptionModels": []
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "api": "commands.getAll",
+                "args": []
+            },
+            {
+                "api": "storage.local.set",
+                "args": [
+                    {
+                        "executeActionShortcut": "Ctrl+Shift+1"
+                    }
+                ]
+            }
+        ],
+        "local": {
+            "executeActionShortcut": "Ctrl+Shift+1"
+        },
+        "sync": {
+            "apiKey": "",
+            "chatProvider": "mistral",
+            "providers": {
+                "custom": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "chatUrl": "",
+                    "enabled": false,
+                    "transcriptionModels": [],
+                    "transcriptionUrl": ""
+                },
+                "mistral": {
+                    "apiKey": "{cle mistral}",
+                    "chatModels": [],
+                    "enabled": true,
+                    "selectedChatModel": "mistral-large-latest",
+                    "transcriptionModels": []
+                },
+                "openai": {
+                    "apiKey": "",
+                    "chatModels": [],
+                    "enabled": false,
+                    "transcriptionModels": []
+                }
+            },
+            "transcriptionProvider": "mistral"
         }
     },
     "onInstalled (update) : modele-openai-encore-servi": {
@@ -6852,7 +8700,7 @@
         },
         "requetes": [
             {
-                "body": "{\"model\":\"gemini-3.5-transcribe\",\"store\":false}",
+                "body": "{\"model\":\"gemini-transcribe-1\",\"store\":false}",
                 "headers": [
                     [
                         "x-goog-api-key",

@@ -29,9 +29,9 @@
         "transcriptionVide": " "
     },
     "dictée au format gemini-interactions": {
-        "corps": "{\"model\":\"gemini-3.5-transcribe\",\"input\":[{\"type\":\"audio\",\"data\":\"GkXfo0KGgQE=\",\"mime_type\":\"audio/webm\"}],\"store\":false}",
+        "corps": "{\"model\":\"gemini-transcribe-1\",\"input\":[{\"type\":\"audio\",\"data\":\"GkXfo0KGgQE=\",\"mime_type\":\"audio/webm\"}],\"store\":false}",
         "corpsNull": "erreur : Transcription inachevée (statut : absent)",
-        "corpsSansType": "{\"model\":\"gemini-3.5-transcribe\",\"input\":[{\"type\":\"audio\",\"data\":\"GkXfo0KGgQE=\",\"mime_type\":\"audio/webm\"}],\"store\":false}",
+        "corpsSansType": "{\"model\":\"gemini-transcribe-1\",\"input\":[{\"type\":\"audio\",\"data\":\"GkXfo0KGgQE=\",\"mime_type\":\"audio/webm\"}],\"store\":false}",
         "entetes": {
             "Content-Type": "application/json"
         },

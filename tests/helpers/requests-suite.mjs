@@ -54,6 +54,7 @@ const OK = {
 const STORAGES_PER_ACTION = [
     'openai',
     'mistral',
+    'mistral-large',
     'custom',
     'custom-sans-journal',
     'mixte',
@@ -63,6 +64,7 @@ const STORAGES_PER_ACTION = [
     'futur-S1',
     'gemini',
     'gemini-flash-lite',
+    'gemini-dictee-retiree',
     'version-future-S1',
     'provider-inconnu-dans-providers',
 ];
