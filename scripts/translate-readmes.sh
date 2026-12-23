@@ -85,6 +85,17 @@ verifier() {
     return 0
 }
 
+# Remet le sélecteur de langues de la source : chaque langue y porte son propre nom
+# (« Deutsch », « 日本語 »), que le modèle traduit parfois (constaté sur la 1.3.0)
+retablir_selecteur() {
+    local fichier=$1
+    local selecteur
+    selecteur=$(grep -m1 '^\[🇸🇦' "$SOURCE")
+    awk -v ligne="$selecteur" '/^\[🇸🇦/ { print ligne; next } { print }' "$fichier" > "$fichier.tmp"
+    mv -f "$fichier.tmp" "$fichier"
+    return 0
+}
+
 # Traduit une langue, en plusieurs tentatives ; ne remplace le README qu'après contrôle
 traduire() {
     local langue=$1
@@ -99,6 +110,7 @@ traduire() {
             --force --add_translation_note --note_position top > "$journal" 2>&1; then
             produit=$(find "$temp" -type f -name "README-$langue.md" -print -quit)
             if [[ -n "$produit" ]] && verifier "$langue" "$produit" "$MODELE"; then
+                retablir_selecteur "$produit"
                 mv -f "$produit" "README-$langue.md"
                 rm -rf "$temp"
                 echo "OK     $langue (tentative $essai)"
