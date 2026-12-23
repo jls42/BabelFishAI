@@ -6,8 +6,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Claude Code local config
-.claude/
+# Claude Code : réglages et notes restent locaux, seuls les skills sont versionnés
+.claude/*
+!.claude/skills/
 
 # Build outputs
 dist/
