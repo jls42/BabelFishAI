@@ -63,7 +63,7 @@ Babel Fish AI 是一款创新的浏览器扩展，支持多家服务提供商，
     - 可用的 OpenAI 模型：**GPT-6 Luna**（默认，不进行思考以快速响应）、**GPT-6.1 Terra** 和 **GPT-6.2 Sol**（降低思考强度），以及 GPT-5.4 mini。转写模型：**gpt-transcribe**。
     - 可用的 Mistral 模型：Mistral Small（默认）、Mistral Large（降低思考强度）和 **Ministral 3 (3B/8B/14B)**。转写模型：Voxtral Mini。支持 Mistral 推理模型的响应（思考块）。
     - 可用的 Gemini 模型：**Gemini 3.5 Flash-Lite**（默认，速度最快且价格最低）、**Gemini Helium** 和 **Gemini 3.8 Flash**（降低思考强度）。转写模型：**Gemini Transcribe 1**，通过 Google 的 Interactions API 使用，不会将口述内容保存到该 API 的历史记录中（`store: false`，参见 [docs/providers/gemini.md](docs/providers/gemini.md)）。
-    - 如果设置中使用的模型已从列表中移除，更新时会自动调整这些设置。服务提供商已停用的模型：gpt-4o、gpt-4o-mini、gpt-4.1、gpt-4.1-mini（于 14/01/2027 停用）、gpt-5.4-nano（01/04/2027）和 gpt-4.1-nano（23/10/2026）改用 gpt-6-luna，whisper-1、gpt-4o-transcribe 和 gpt-4o-mini-transcribe（26/02/2027）改用 gpt-transcribe，Codestral（31/12/2026）改用 Mistral Small，Mistral Medium（30/04/2027）改用 Mistral Large。由更新且更便宜的模型替代的模型：GPT-5.6 Luna、Terra 和 Sol 分别改用 gpt-6-luna、gpt-6.1-terra 和 gpt-6.2-sol，GPT-5.4 改用 gpt-6.2-sol，Gemini 3.5 Transcribe 改用 Gemini Transcribe 1；如果手动将这些模型添加到自定义模型中，仍可使用。Custom/LiteLLM 服务提供商的模型保持不变。
+    - 如果设置中使用的模型已从列表中移除，更新时会自动调整这些设置。服务提供商已停用的模型：gpt-4o、gpt-4o-mini、gpt-4.1、gpt-4.1-mini（于 2027年1月14日 停用）、gpt-5.4-nano（2027年4月1日）和 gpt-4.1-nano（2026年10月23日）改用 gpt-6-luna，whisper-1、gpt-4o-transcribe 和 gpt-4o-mini-transcribe（2027年2月26日）改用 gpt-transcribe，Codestral（2026年12月31日）改用 Mistral Small，Mistral Medium（2027年4月30日）改用 Mistral Large。由更新且更便宜的模型替代的模型：GPT-5.6 Luna、Terra 和 Sol 分别改用 gpt-6-luna、gpt-6.1-terra 和 gpt-6.2-sol，GPT-5.4 改用 gpt-6.2-sol，Gemini 3.5 Transcribe 改用 Gemini Transcribe 1；如果手动将这些模型添加到自定义模型中，仍可使用。Custom/LiteLLM 服务提供商的模型保持不变。
     - 可分别为转写和翻译／改写选择服务提供商。
     - 通过 Custom 服务提供商兼容 LiteLLM Proxy，可连接其他模型。
     - 通过语言文件（\_locales）全面管理国际化，提供多语言界面和语音支持。
